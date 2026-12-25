@@ -82,8 +82,10 @@ public final class SharedParser {
 			new Rule(BlockKind.ATTR_BLOCK, line -> ATTR_BLOCK.matcher(line).matches(),
 					line -> ATTR_BLOCK.matcher(line.strip()).matches()),
 			new Rule(BlockKind.BLOCK_TITLE, SharedParser::isBlockTitle, line -> false),
+			// A heading does NOT interrupt a running paragraph (asciidoctor-lang TCK
+			// block/paragraph/non-interrupting-lines; verified against @asciidoctor/core).
 			new Rule(BlockKind.HEADING, line -> HEADING.matcher(line).matches(),
-					line -> HEADING.matcher(line).matches()),
+					line -> false),
 			new Rule(BlockKind.DELIMITED, SharedParser::isDelimited, SharedParser::isDelimited),
 			new Rule(BlockKind.ADMONITION_PARA, line -> ADMONITION_PARA.matcher(line).matches(),
 					line -> ADMONITION_PARA.matcher(line).matches()),
