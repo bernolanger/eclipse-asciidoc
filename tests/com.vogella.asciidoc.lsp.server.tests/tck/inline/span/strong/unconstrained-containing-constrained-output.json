@@ -1,0 +1,38 @@
+[
+  {
+    "name": "span",
+    "type": "inline",
+    "variant": "strong",
+    "form": "unconstrained",
+    "inlines": [
+      {
+        "name": "text",
+        "type": "string",
+        "value": "very ",
+        "location": [{ "line": 1, "col": 3 }, { "line": 1, "col": 7 }]
+      },
+      {
+        "name": "span",
+        "type": "inline",
+        "variant": "strong",
+        "form": "constrained",
+        "inlines": [
+          {
+            "name": "text",
+            "type": "string",
+            "value": "strong",
+            "location": [{ "line": 1, "col": 9 }, { "line": 1, "col": 14 }]
+          }
+        ],
+        "location": [{ "line": 1, "col": 8 }, { "line": 1, "col": 15 }]
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "value": " coffee",
+        "location": [{ "line": 1, "col": 16 }, { "line": 1, "col": 22 }]
+      }
+    ],
+    "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 24 }]
+  }
+]

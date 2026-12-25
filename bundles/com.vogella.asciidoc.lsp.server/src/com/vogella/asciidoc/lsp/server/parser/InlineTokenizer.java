@@ -442,14 +442,11 @@ public final class InlineTokenizer {
 			return holder.isEmpty() ? null : holder.get(0);
 		}
 
-		static boolean wrapInMarkup(List<InlineNode> list, int base, int from, int to, String tag) {
-			return replaceRange(list, base, from, to, covered -> List.of(new InlineNode.Markup(tag, covered)));
-		}
-
 		/** Wraps [from, to) in a tag, dropping {@code strip} view characters from head and tail. */
-		static boolean wrapInMarkup(List<InlineNode> list, int base, int from, int to, String tag, int strip) {
+		static boolean wrapInMarkup(List<InlineNode> list, int base, int from, int to, String tag, int strip,
+				int srcStart, int srcEnd) {
 			return replaceRange(list, base, from, to,
-					covered -> List.of(new InlineNode.Markup(tag, quoteChildren(covered, strip))));
+					covered -> List.of(new InlineNode.Markup(tag, quoteChildren(covered, strip), srcStart, srcEnd)));
 		}
 
 		/** True when every node of the slice is backed by real source positions. */
@@ -487,7 +484,15 @@ public final class InlineTokenizer {
 			// right-to-left: each rebuild only changes offsets at/after the replaced range
 			for (int k = matches.size() - 1; k >= 0; k--) {
 				int[] span = matches.get(k);
-				if (Working.wrapInMarkup(w.nodes, 0, span[0], span[1], rule.tag(), d)) {
+				// Source span of the whole invocation (delimiters included), mapped through the
+				// view->source table; a synthetic endpoint degrades the span to -1 (invisible).
+				int srcStart = w.charSrc[span[0]];
+				int srcEnd = w.charSrc[span[1] - 1] + 1;
+				if (srcStart < 0 || srcEnd <= srcStart) {
+					srcStart = -1;
+					srcEnd = -1;
+				}
+				if (Working.wrapInMarkup(w.nodes, 0, span[0], span[1], rule.tag(), d, srcStart, srcEnd)) {
 					w.rebuild();
 				}
 			}

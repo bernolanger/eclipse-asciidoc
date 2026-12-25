@@ -23,8 +23,12 @@ public sealed interface InlineNode {
 	record Literal(String text) implements InlineNode {
 	}
 
-	/** Quote markup: children wrapped in {@code <tag>...</tag>} (strong/em/code/mark/sup/sub). */
-	record Markup(String tag, List<InlineNode> children) implements InlineNode {
+	/**
+	 * Quote markup: children wrapped in {@code <tag>...</tag>} (strong/em/code/mark/sup/sub).
+	 * srcStart/srcEnd span the full invocation including the delimiters; -1 marks synthetic
+	 * content (e.g. markup formed from inserted attribute values), like the other records.
+	 */
+	record Markup(String tag, List<InlineNode> children, int srcStart, int srcEnd) implements InlineNode {
 	}
 
 	/** {@code +++...++}, {@code ++...++}, {@code +...+} or {@code pass:subs[content]} - opaque to later stages. */

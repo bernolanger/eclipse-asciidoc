@@ -1,0 +1,17 @@
+[
+  {
+    "name": "span",
+    "type": "inline",
+    "variant": "strong",
+    "form": "unconstrained",
+    "inlines": [
+      {
+        "name": "text",
+        "type": "string",
+        "value": "strong",
+        "location": [{ "line": 1, "col": 3 }, { "line": 1, "col": 8 }]
+      }
+    ],
+    "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 10 }]
+  }
+]

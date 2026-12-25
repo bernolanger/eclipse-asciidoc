@@ -1,0 +1,8 @@
+[
+  {
+    "name": "text",
+    "type": "string",
+    "value": "*not strong *",
+    "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 13 }]
+  }
+]

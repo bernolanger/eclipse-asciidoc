@@ -1,0 +1,29 @@
+[
+  {
+    "name": "text",
+    "type": "string",
+    "value": "t",
+    "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 1 }]
+  },
+  {
+    "name": "span",
+    "type": "inline",
+    "variant": "strong",
+    "form": "unconstrained",
+    "inlines": [
+      {
+        "name": "text",
+        "type": "string",
+        "value": "e",
+        "location": [{ "line": 1, "col": 4 }, { "line": 1, "col": 4 }]
+      }
+    ],
+    "location": [{ "line": 1, "col": 2 }, { "line": 1, "col": 6 }]
+  },
+  {
+    "name": "text",
+    "type": "string",
+    "value": "xt",
+    "location": [{ "line": 1, "col": 7 }, { "line": 1, "col": 8 }]
+  }
+]

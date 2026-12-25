@@ -1,0 +1,29 @@
+[
+  {
+    "name": "text",
+    "type": "string",
+    "value": "This coffee is ",
+    "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 15 }]
+  },
+  {
+    "name": "span",
+    "type": "inline",
+    "variant": "strong",
+    "form": "constrained",
+    "inlines": [
+      {
+        "name": "text",
+        "type": "string",
+        "value": "very, very",
+        "location": [{ "line": 1, "col": 17 }, { "line": 1, "col": 26 }]
+      }
+    ],
+    "location": [{ "line": 1, "col": 16 }, { "line": 1, "col": 27 }]
+  },
+  {
+    "name": "text",
+    "type": "string",
+    "value": " strong.",
+    "location": [{ "line": 1, "col": 28 }, { "line": 1, "col": 35 }]
+  }
+]

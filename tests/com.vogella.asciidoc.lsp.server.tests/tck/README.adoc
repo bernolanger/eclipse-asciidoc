@@ -1,0 +1,23 @@
+= Vendored AsciiDoc TCK tests (subset)
+
+Provenance: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-tck
+(commit `641f7ccd755c62553eff9f9e28d507cb9a297628`, 2026-12-09; verified content-identical
+to `main`/`641d9ee` for the vendored paths at vendoring time).
+License: EPL-2.0 (see the repository LICENSE).
+
+Vendored subset (acceptance corpus for the inline quote/strong substitution, increment 4b):
+
+* `inline/span/strong/` - all 27 `span/strong` tests (input + expected ASG JSON each).
+* `inline/no-markup/single-word` - the single no-markup test.
+
+Each test is `<name>-input.adoc` + `<name>-output.json`; the JSON is the expected Abstract
+Semantic Graph (ASG): nodes of type `text` (with `value` and `location`) and `span`
+(`variant` = markup variant, `inlines` = nested nodes, `location` = inclusive 1-based
+line/col range covering the whole invocation including delimiters).
+
+`TckStrongPortTest` compares our `InlineTokenizer` node tree (text, tag, source span,
+nesting) against these expectations. The `constrained-multiple-lines` test is excluded as a
+documented exception: our pipeline substitutes inline markup line-by-line (renderer and
+document model), so a constrained span crossing a line break cannot be produced yet.
+
+Do not edit these files by hand - they are upstream content. Update by re-vendoring.
