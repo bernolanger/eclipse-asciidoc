@@ -1,29 +1,25 @@
 = Session-Stand (Jon/PO)
 
-Stand: 2026-12-25 · Branch `feature/syntax-coverage` · Commits: 37440be (Inc 1) → 71bb9c8 (Inc 2) → d98747a (Mini-Fix R-LC-8) → 22893ca (Inc 3), alle auf `fork` gepusht.
+Stand: 2026-12-25 · Branch `feature/syntax-coverage` · Commits: 37440be (Inc 1) → 71bb9c8 (Inc 2) → d98747a (Fix R-LC-8) → 22893ca (Inc 3) → 99c84b3 (docs) → a46888e (Inc 4a) → 288db89 (Inc 4b) → f913726 (Fix Unicode-Word-Boundary) → 6e9b53e (TCK-Strong-Port) → ef8fb41 (Inc 5), alle auf `fork`. 341 Tests grün, 1 Skip (TCK multiple-lines).
 
 == Stand
 
-* Plan abgenommen (D9 Fixtures flach, D10 Coverage-Matrix = nur Jon pflegt, D5 präzisiert: "+"-Skip nur Charakterisierung).
-* **Inc 1 ✅ gebaut** (nicht flipped — Flip erst nach Slice-Review): FixtureDiffTest (12 Paare, @TestFactory statt @ParameterizedTest — junit-jupiter-params fehlt in Target-Plattform, MANIFEST bleibt), FuzzRobustnessTest (Seed 20261225, 115 Fälle). Abweichung kassiert: link:-Macro bewusst NICHT im Baseline-Korpus (Bare-URL-Pass mangled; tempDir nichtdeterministisch) → Charakterisierung in Inc 4.
-* **Inc 2 ✅ gebaut**: SharedParser/BlockTree/Rule-Table neu (parser-Package), Renderer konsumiert Tree für Blöcke, applyInline unverändert. Erstlauf des Devs ist am Kontextlimit gescheitert (Zwischenstand unkommentiert, nicht kompilierbar) → clearDev + Fortsetzungs-Auftrag; Behobene Bugs: OOM-Infinite-Loop THEMATIC_BREAK, 8× Matcher.group() ohne matches(), STYLE-Farb-Tipp.
-* **Mini-Fix ✅ (d98747a)**: Infinite-Loop einrückte `[foo]`-Zeile (R-LC-8), aus Dev-Beobachtung, in open-points als ⏳ festgehalten.
-* **Inc 3 ✅ gebaut (22893ca)**: DocumentModel leitet Headings/Anchors/Attributes/BlockRanges aus Tree; MACRO-Scanning temporär als Regex im Model bis Inc 4 (meine Entscheidung, dokumentierte Übergabe); Comment als eigener Block-Typ; Line-Ranges am Block.
-* **Inc-3-Rand-Deltas (⏳ open-points, PO-Sichtung)**: Dev hat 6 ungetestete Verhaltens-Deltas deklariert statt sie zu fragen. Spec-Check (searchAgent): exakter Delimiter-Match ist SPEC-KONFORM (docs.asciidoctor.org + Asciidoctor reader.rb exakter Vergleich) → Altmodel war zu lax. Rest (inline-Anker raus, `|====`, `//// foo`, Attr-Namen, `[[a]] and [[b]]`) überwiegend spec-Näherung, User-Bestätigung offen.
-* 214 Tests grün nach Inc 3.
+* Inc 1–5 gebaut (Detail: Git-Log + Plan §13–16). Inc 4b vom User verschärft: InlineTokenizer liefert Inline-Knoten mit Quellpositionen (InlineNode.Markup trägt srcStart/srcEnd), Renderer+DocumentModel lesen denselben Baum, MACRO-Regex im Model raus (UC-LC-9). Sam's→’ in R-LC-4.
+* TCK-Strong-Port: 27/27 strong-Fälle + no-markup vendored (EPL-2.0, Commit 641f7ccd) unter tests/.../tck/, ASG-Goldens aus dem Repo selbst (output.json, location/col 1-based) — 26 direkt grün, 1 @Disabled (cross-line, open-points ⏳). TCK-Bug-Light bei uns gefunden: Java-\w ASCII-only → UNICODE_CHARACTER_CLASS-Fix (f913726).
+* Inc 5: Footnotes (endnotes, ID-Reuse, Headings→Plain) + List-Continuation; Baseline-Fixture plus-standalone dokumentiert aktualisiert (D5/R-LC-6). Mikro-Entscheidungen Dev (footnote:[] leer/undefinierte Refs → Literal gem. R-LC-8) kassiert.
+* User-Frage TCK beantwortet (Katalog inzwischen ~150 Tests, aber nur strong-Suite inline; emphasis/monospace/mark/sup/sub/passthroughs/replacements/links weiter NICHT im TCK → Inc-6-Oracle bleibt nötig).
+* open-points.md: 3 ⏳ (Inc-3-Rand-Deltas, cross-line-quotes, Infinite-Loop-Fix d98747a) — User-Vorstellung am Ende.
 
 == Nächste Schritte
 
-1. Inc 4 freigeben (InlineTokenizer ersetzt applyInline-Regex-Kette + Sentinels; R-LC-1…4; UC-LC-1…6 + UC-LC-9 escapeter Macro unsichtbar für LSP; \| in Tabellen; link:-Macro-Charakterisierung aus Inc 1 nachliefern; MACRO-Regex im Model durch Token-Spans ersetzen). ACHTUNG Dev-Kontextlimit: Auftrag in 2 Hälften splitten (4a Pipeline+Escaping+Passthrough, 4b Quotes+Replacements+Macros/Links), ggf. clearDev dazwischen.
-2. Inc 5 (Footnotes, List-Continuation; Fixture-Update "+" dokumentiert), dann Inc 6 (TCK/Oracle/Matrix — Matrix-Deltas nur als Report an mich).
-3. Nach Slice-Ende: reviewPlanAgent, dann ❌→✅-Flip (lintDocsAndTests vorher), planImplemented, open-points/⏳-Deltas dem User vorstellen.
-4. Retro: Dev-SKILL-Vorschlag "large-file-rewrite-verify" (Read-back nach >200-Zeilen-Rewrites hat Checkbox-Tippfehler gefangen) → Skill anlegen?
+1. Inc 6 in zwei Hälften freigeben (Dev-Kontextlimit): 6a = TCK-Subset-Vendoring (block/inline, OHNE preprocessor — ifdef/ifeval/include sind raus) + test-seitiger ASG-Emitter (in-process, gegen output.json der TCK-Tests) + Vergleichstests. 6b = Asciidoctor-Oracle: Dev-Zeit-Skript (Node v22.19.0 vorhanden, npm; @asciidoctor/core), Goldens für asciidoctor-doctest-Korpus (MIT) + Bug-Fixtures erzeugen, committen, JUnit diff't offline; danach MELDE ich die Coverage-Matrix-Deltas selbst ins Architektur-Doc (D10 — kein Agent schreibt Docs).
+2. Danach Slice-Review: reviewPlanAgent (Plan vs Code, Docs vs Code, Docs vs Plan) → Triage → ❌→✅-Flip (lintDocsAndTests vorher) → planImplemented → open-points/⏳-Deltas + Delta-Liste (§13/14/16 im Plan) dem User vorstellen.
+3. Retro: Dev-SKILL-Vorschlag "large-file-rewrite-verify"; Skill "tck-oracle-vendoring"?) prüfen.
 
 == Fallstricke
 
-- Build: `JAVA_HOME=/home/bul/prg/java-25` zwingend; Tycho langsam (timeout hoch).
-- Nie anfassen/committen: `PLAN.md`, `parser-refactoring-plan.md`, `test.adoc` (untracked).
-- Git: Commit-Trailer `Assisted-by: Peon AI`; Push NUR Remote `fork`, nie `origin`, nie main.
-- Zero neue Dependencies (auch nicht Test-zeit: kein junit-jupiter-params!). Fixtures UTF-8.
-- Docs schreibt nur ich; Dev meldet Matrix-Deltas/Abweichungen im Report.
-- Dev-Kontextlimit: große Increments in Hälften aufteilen.
+- Build: `JAVA_HOME=/home/bul/prg/java-25` zwingend; Tycho langsam.
+- Nie anfassen/committen: `PLAN.md`, `parser-refactoring-plan.md`, `test.adoc`.
+- Git: Trailer `Assisted-by: Peon AI`; Push NUR `fork`, nie `origin`, nie main.
+- Zero neue Runtime-/Testlaufzeit-Dependencies; Asciidoctor NUR dev-time (Goldens committet). Test-MANIFEST darf Require-Bundle-Ergänzungen auf schon vorhandene Plattform-Bundles (gson via lsp4j.jsonrpc) — ok.
+- Docs schreibt nur ich; Dev liefert Deltas als Report.
