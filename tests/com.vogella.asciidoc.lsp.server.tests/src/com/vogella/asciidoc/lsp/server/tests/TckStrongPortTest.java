@@ -4,11 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -146,23 +141,8 @@ public class TckStrongPortTest {
 		assertEquals(to.get("col").getAsInt(), srcEnd, resourceBase + at + ": span end differs");
 	}
 
-	/** Loads a vendored TCK resource; same classloader-first + disk-fallback as FixtureDiffTest. */
-	private static String loadTck(String relativePath) throws IOException {
-		String resource = "/tck/" + relativePath;
-		try (InputStream in = TckStrongPortTest.class.getResourceAsStream(resource)) {
-			if (in != null) {
-				return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-			}
-		}
-		Path dir = Path.of("").toAbsolutePath();
-		while (dir != null) {
-			Path candidate = dir.resolve("tests/com.vogella.asciidoc.lsp.server.tests/tck").resolve(relativePath);
-			if (Files.isRegularFile(candidate)) {
-				return Files.readString(candidate, StandardCharsets.UTF_8);
-			}
-			dir = dir.getParent();
-		}
-		return fail("tck resource not found on classpath (" + resource + ") or below "
-				+ Path.of("").toAbsolutePath());
+	/** Loads a vendored TCK resource; shared with {@link TckBlockInlinePortTest}. */
+	private static String loadTck(String relativePath) {
+		return TckResources.load(relativePath);
 	}
 }
