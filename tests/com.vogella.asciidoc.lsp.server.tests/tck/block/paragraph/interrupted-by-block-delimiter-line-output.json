@@ -1,0 +1,35 @@
+{
+  "name": "document",
+  "type": "block",
+  "blocks": [
+    {
+      "name": "paragraph",
+      "type": "block",
+      "inlines": [
+        {
+          "name": "text",
+          "type": "string",
+          "value": "A paragraph interrupted by a block delimiter line.",
+          "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 50 }]
+        }
+      ],
+      "location": [{ "line": 1, "col": 1 }, { "line": 1, "col": 50 }]
+    },
+    {
+      "name": "listing",
+      "type": "block",
+      "form": "delimited",
+      "delimiter": "----",
+      "inlines": [
+        {
+          "name": "text",
+          "type": "string",
+          "value": "A listing block.",
+          "location": [{ "line": 3, "col": 1 }, { "line": 3, "col": 16 }]
+        }
+      ],
+      "location": [{ "line": 2, "col": 1 }, { "line": 4, "col": 4 }]
+    }
+  ],
+  "location": [{ "line": 1, "col": 1 }, { "line": 4, "col": 4 }]
+}

@@ -1,0 +1,3 @@
+A paragraph is not interrupted by the following lines.
+* not a list item
+== Not a heading

@@ -1,0 +1,4 @@
+A paragraph interrupted by a block delimiter line.
+----
+A listing block.
+----
