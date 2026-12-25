@@ -63,7 +63,7 @@ The default replacements of the pre-spec, rendered as the Unicode character (not
 `footnote:[text]` defines a footnote at the reference location; `footnote:id[text]` defines it under an id; `footnote:id[]` references an earlier footnote (empty brackets required; if id and text are both given and the id exists, the text is ignored).
 Footnotes are endnotes: their text is collected and rendered as a numbered list at the end of the document, numbered consecutively across the whole document; a reused footnote keeps its original number.
 Formatting markup inside footnote text is processed.
-Footnotes in headings are not supported by the spec (see open points).
+Footnotes in headings are not supported (the spec does not support them either): they render as plain text; support is deferred for later.
 
 === R-LC-6: List continuation — ❌
 

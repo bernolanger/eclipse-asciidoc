@@ -16,7 +16,7 @@ flowchart TD
     R --> PV[asciidoc/preview request]
 ```
 
-* *SharedParser* turns document text into a *BlockTree*: blocks (paragraph, list with nested items, table, delimited block, section, admonition, image, include, comment, …) whose inline content is a list of *token spans* (text, escape, passthrough, quote, attribute ref, replacement, macro, link). Block-start decisions live once, in a rule table (see link:../parser-refactoring-plan.md[the maintainer proposal] absorbed below).
+* *SharedParser* turns document text into a *BlockTree*: blocks (paragraph, list with nested items, table, delimited block, section, admonition, image, include, comment, …) whose inline content is a list of *token spans* (text, escape, passthrough, quote, attribute ref, replacement, macro, link). Block-start decisions live once, in a rule table, so each past block-parsing bug becomes a one-line decision plus one test.
 * *InlineTokenizer* runs the substitution pipeline in spec order: extract passthroughs as placeholders → special characters (backslash escapes) → quotes → attribute references → replacements → macros → post-replacements; passthrough content is re-inserted per its substitution level. Every token span carries its source offsets, so LSP ranges stay exact.
 * *HtmlRenderer* renders the tree to HTML; the regex chain and the sentinel-character placeholders are gone. The visible output contract (classes, structure) stays as documented in features.adoc except where syntax-coverage.md changes it.
 * *DocumentModel* becomes a facade over the tree: headings, anchors, macros and attributes are derived from it instead of re-scanned with own patterns.
@@ -26,6 +26,7 @@ Escaping and passthroughs are impossible in the current design because attribute
 == Extensibility (requirement from the owner)
 
 Conditionals, callouts, regions and include filters are deliberately deferred, but they must be addable later without rework: syntax constructs are declared once (block rule table entries; inline token rules in the pipeline), and a construct that the renderer does not know maps to the graceful-degradation rule (R-LC-8). No construct may be hard-coded in renderer and model separately.
+An optional pluggable backend (Asciidoctor CLI, AsciidoctorJ/JRuby, vendored Asciidoctor.js) is *not* planned: the built-in renderer with zero new runtime dependencies stays the one and only path.
 
 == Test strategy
 
@@ -51,23 +52,11 @@ Existing hand-written tests stay as regression; every UC in the feature doc gets
 |Asciidoctor oracle goldens (new constructs) |❓ planned |generated in dev, committed
 |===
 
-== Relation to the maintainer proposal
-
-The untracked `parser-refactoring-plan.md` at the repo root (maintainer proposal, "nothing implemented") is absorbed here; its steps map onto the implementation increments:
-
-* Step 1 (cleanups, block-start rule table, fixture directory) → increments 1–2 below.
-* Step 2 (separate parsing from rendering, share one block parser with DocumentModel) → increment 2–3.
-* Step 3 (inline tokenizer, escaping, constrained/unconstrained, `\|` in table cells) → increment 4.
-* Step 4 (conformance without runtime dependency, ASG, fuzz) → the three test layers above; the proposal's hope for an Eclipse test kit is confirmed: it is `asciidoc-tck`.
-* Step 5 (optional backend: CLI / AsciidoctorJ / vendored Asciidoctor.js) → *not planned*; out of scope per the zero-runtime-dependency constraint and the owner's decision to keep the built-in renderer.
-
-Its "suggested first move" (proof of concept for lists and tables against the existing tests) is respected as the first increment: the restructure must pay off on the constructs with the most recent bug fixes before the rest follows.
-
 == Implementation increments (each builds green)
 
 1. Fixture infrastructure: `.adoc` + expected-output fixture pairs, diff test harness, fuzz test skeleton. No behaviour change.
-2. Block parsing separation: rule table, BlockTree for blocks, renderer consumes tree; existing tests green (list/table PoC first, per the maintainer proposal).
+2. Block parsing separation: rule table, BlockTree for blocks, renderer consumes tree; existing tests green (lists and tables first — they carry the most recent bug fixes, so the restructure must prove itself there before the rest follows).
 3. DocumentModel from BlockTree: LSP features unchanged, patterns deduplicated.
-4. InlineTokenizer replaces the regex chain; escaping, passthroughs, quotes, replacements (R-LC-1…R-LC-4) with their UC tests.
+4. InlineTokenizer replaces the regex chain; escaping, passthroughs, quotes, replacements (R-LC-1…R-LC-4), including escaped `\|` in table cells, with their UC tests.
 5. Footnotes and list continuation (R-LC-5, R-LC-6).
 6. Conformance vendoring: TCK subset + ASG emitter, oracle goldens, coverage matrix filled (UC-LC-10).
