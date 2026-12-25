@@ -29,7 +29,7 @@ public class FootnoteTest {
 		return new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir));
 	}
 
-	// UC-LC-7, R-LC-5
+	// UC-LC-7
 	@Test
 	void testAnonymousFootnoteGetsNumberAndEndnote() throws IOException {
 		String out = render("Text with footnote:[Plain note] here.");
@@ -37,7 +37,7 @@ public class FootnoteTest {
 		assertTrue(out.contains("<div class=\"footnotes\">\n<hr>\n<ol>\n<li id=\"fn-1\">Plain note</li>\n</ol>\n</div>\n"), out);
 	}
 
-	// UC-LC-7, R-LC-5
+	// UC-LC-7
 	@Test
 	void testFootnoteTextProcessesMarkup() throws IOException {
 		String out = render("Text footnote:note1[Reusable *note*].");
@@ -62,7 +62,7 @@ public class FootnoteTest {
 		assertTrue(out.contains("<li id=\"fn-2\">Second</li>"), out);
 	}
 
-	// R-LC-5: footnotes in headings render as literal text and are not collected.
+	// Footnotes in headings render as literal text and are not collected (R-LC-5).
 	@Test
 	void testFootnoteInHeadingStaysLiteral() throws IOException {
 		String out = render("= Title footnote:[x]\n\nbody\n");
@@ -71,7 +71,7 @@ public class FootnoteTest {
 		assertFalse(out.contains("class=\"footnotes\""), out);
 	}
 
-	// R-LC-8: references to undefined ids and empty invocations degrade to literal text.
+	// References to undefined ids and empty invocations degrade to literal text (R-LC-8).
 	@Test
 	void testUndefinedReferenceStaysLiteral() throws IOException {
 		String out = render("See footnote:nope[] here.");

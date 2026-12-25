@@ -64,7 +64,7 @@ public class TckStrongPortTest {
 				"unconstrained-within-word");
 	}
 
-	// R-LC-3, UC-LC-10 (Teil: strong-span-Abnamesuite; volle TCK-Integration in Inc 6)
+	// UC-LC-10 (Teil: strong-span-Abnamesuite; volle TCK-Integration in Inc 6)
 	@TestFactory
 	Stream<DynamicTest> strongSpansMatchTckExpectations() {
 		Stream<DynamicTest> strong = strongTestNames().stream()

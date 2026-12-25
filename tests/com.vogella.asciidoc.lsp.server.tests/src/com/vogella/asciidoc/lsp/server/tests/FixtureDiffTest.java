@@ -55,11 +55,11 @@ public class FixtureDiffTest {
 				"include",
 				"comment-thematic-break",
 				"inline",
-				// R-LC-6 (Inc 5, documented baseline change per D5): a standalone "+" now
+				// Inc 5, documented baseline change per D5 (R-LC-6): a standalone "+" now
 				// renders as literal text "<p>+</p>" instead of being silently skipped.
 				"plus-standalone",
-				// R-LC-8: indented "[attr]"-type lines used to hang the parser (starts match RAW,
-				// breaksParagraph STRIPPED); they must degrade to plain paragraph text.
+				// Indented "[attr]"-type lines used to hang the parser (R-LC-8: starts match
+				// RAW, breaksParagraph STRIPPED); they must degrade to plain paragraph text.
 				"indented-attr-block",
 				// Inc 4a (R-LC-1/R-LC-2, UC-LC-1..4): backslash escapes and inline passthroughs.
 				"escaping",
@@ -86,7 +86,7 @@ public class FixtureDiffTest {
 			Files.writeString(tempDir.resolve("include-part.adoc"), "Included **content**.\n",
 					StandardCharsets.UTF_8);
 
-			// R-LC-8: render must always terminate - a hanging parser fails the test
+			// Render must always terminate (R-LC-8) - a hanging parser fails the test
 			// with a clear message instead of hanging the build (e.g. indented "[attr]").
 			String actual = assertTimeoutPreemptively(Duration.ofSeconds(30),
 					() -> new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir)));

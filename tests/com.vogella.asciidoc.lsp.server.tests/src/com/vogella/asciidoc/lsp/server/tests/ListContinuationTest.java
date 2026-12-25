@@ -27,7 +27,7 @@ public class ListContinuationTest {
 		return new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir));
 	}
 
-	// UC-LC-8, R-LC-6
+	// UC-LC-8
 	@Test
 	void testContinuationParagraphLivesInsideItem() throws IOException {
 		String out = render("* One\n* Two\n+\nCont text.\n");
@@ -37,7 +37,7 @@ public class ListContinuationTest {
 		assertTrue(out.indexOf("</ul>") > out.indexOf("Cont text."), out);
 	}
 
-	// R-LC-6: standalone "+" outside a list renders as literal text.
+	// A standalone "+" outside a list renders as literal text (R-LC-6).
 	@Test
 	void testStandalonePlusIsLiteralText() throws IOException {
 		String out = render("before\n+\nafter\n");
@@ -46,7 +46,7 @@ public class ListContinuationTest {
 		assertTrue(out.contains("<p>after</p>"), out);
 	}
 
-	// R-LC-6: multiple continuation lines form one paragraph inside the item.
+	// Multiple continuation lines form one paragraph inside the item (R-LC-6).
 	@Test
 	void testMultiLineContinuationIsOneParagraph() throws IOException {
 		String out = render("* Item\n+\nline one\nline two\n");
@@ -54,7 +54,7 @@ public class ListContinuationTest {
 		assertTrue(out.indexOf("</ul>") > out.indexOf("line two"), out);
 	}
 
-	// R-LC-6: an item after the continuation block is a separate item.
+	// An item after the continuation block is a separate item (R-LC-6).
 	@Test
 	void testNextItemAfterContinuationIsSeparate() throws IOException {
 		String out = render("* Item\n+\nCont text.\n* Next\n");
@@ -63,7 +63,7 @@ public class ListContinuationTest {
 		assertTrue(out.indexOf("<li>Next</li>") > out.indexOf("Cont text."), out);
 	}
 
-	// R-LC-6 edge: a "+" that is not a bare line (e.g. "a + b") stays paragraph text.
+	// Edge: a "+" that is not a bare line (e.g. "a + b") stays paragraph text (R-LC-6).
 	@Test
 	void testPlusInsideTextIsNotContinuation() throws IOException {
 		String out = render("* Item\na + b\n");

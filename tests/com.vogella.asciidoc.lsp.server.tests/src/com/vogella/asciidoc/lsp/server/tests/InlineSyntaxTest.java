@@ -59,7 +59,7 @@ public class InlineSyntaxTest {
 		assertTrue(out.contains("Sam\u2019s book"), out);
 	}
 
-	// R-LC-3 edges
+	// Edge cases of constrained and unconstrained markup recognition (R-LC-3).
 	@Test
 	void testUnconstrainedQuotesAndMarks() throws IOException {
 		String out = render("**strong** _em_ #mark# 2^10^ H~2~O");

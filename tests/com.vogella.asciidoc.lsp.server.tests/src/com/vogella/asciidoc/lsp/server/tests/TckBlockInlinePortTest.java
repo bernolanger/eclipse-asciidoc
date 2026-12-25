@@ -62,7 +62,7 @@ public class TckBlockInlinePortTest {
 				"sidebar/containing-unordered-list");
 	}
 
-	// R-LC-8, UC-LC-10 (Teil: block/inline-Abnamesuite; Oracle-Goldens + volle TCK in Inc 6b)
+	// UC-LC-10 (Teil: block/inline-Abnamesuite; Oracle-Goldens + volle TCK in Inc 6b)
 	@TestFactory
 	Stream<DynamicTest> blockStructureMatchesTckExpectations() {
 		return blockTestNames().stream()

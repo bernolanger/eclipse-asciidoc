@@ -68,22 +68,22 @@ public class EscapingPassthroughTest {
 		assertFalse(html.contains("<code>"), html);
 	}
 
-	// R-LC-1: two backslashes yield one literal backslash; a backslash before a
-	// non-escapable character (Windows path) stays untouched.
+	// Two backslashes yield one literal backslash; a backslash before a
+	// non-escapable character (Windows path) stays untouched (R-LC-1).
 	@Test
 	public void backslashEscapesBackslashAndSurvivesPaths() {
 		String html = render("a\\\\b and C:\\dir\\file.txt");
 		assertTrue(html.contains("a\\b and C:\\dir\\file.txt"), html);
 	}
 
-	// R-LC-1: a literal plus is written \+ and must not open a passthrough.
+	// A literal plus is written \+ and must not open a passthrough (R-LC-1).
 	@Test
 	public void escapedPlusStaysLiteral() {
 		String html = render("write \\+ here");
 		assertTrue(html.contains("write + here"), html);
 	}
 
-	// R-LC-1: escaping the markup starters themselves removes the backslash.
+	// Escaping the markup starters themselves removes the backslash (R-LC-1).
 	@Test
 	public void escapedAngleBracketsRenderAsEntities() {
 		String html = render("\\<b\\>");
@@ -91,7 +91,7 @@ public class EscapingPassthroughTest {
 		assertFalse(html.contains("<b>"), html);
 	}
 
-	// R-LC-2: no substitution of any kind happens inside a passthrough -
+	// No substitution of any kind happens inside a passthrough (R-LC-2) -
 	// quotes and attribute references stay literal.
 	@Test
 	public void noSubstitutionsInsidePassthrough() {
@@ -102,7 +102,7 @@ public class EscapingPassthroughTest {
 		assertFalse(html.contains("<strong>"), html);
 	}
 
-	// R-LC-8: an unclosed passthrough degrades to literal text, never throws.
+	// An unclosed passthrough degrades to literal text, never throws (R-LC-8).
 	@Test
 	public void unclosedPassthroughDegradesToLiteral() {
 		String html = render("open + tag here");

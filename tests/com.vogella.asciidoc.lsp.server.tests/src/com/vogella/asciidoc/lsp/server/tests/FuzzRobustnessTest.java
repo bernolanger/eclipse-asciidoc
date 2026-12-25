@@ -40,7 +40,7 @@ public class FuzzRobustnessTest {
 	@TempDir
 	Path tempDir;
 
-	// R-LC-8: unbekanntes Konstrukt rendert als Plain-Text, wirft nie
+	// Unknown constructs render as plain text and never throw (R-LC-8).
 	// UC-LC-10 (Teil, Skeleton; vollständig in Inc 6)
 	@Timeout(60)
 	@TestFactory

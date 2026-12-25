@@ -27,8 +27,9 @@ import com.vogella.asciidoc.lsp.server.render.RenderOptions;
  * UC-LC-9: a backslash-escaped macro invocation renders as literal text and is
  * invisible to the LSP document-link feature.
  * <p>
- * R-LC-7: the escaped-macro recognition is shared syntax knowledge - identical in
- * the LSP features and the preview (same InlineTokenizer).
+ * The escaped-macro recognition is shared syntax knowledge - identical in
+ * the LSP features and the preview (same InlineTokenizer); rule R-LC-7 of
+ * the feature doc covers it.
  */
 public class EscapedMacroVisibilityTest {
 
@@ -51,8 +52,9 @@ public class EscapedMacroVisibilityTest {
 		return service.documentLink(params).get();
 	}
 
-	// UC-LC-9: the target file EXISTS (so an unescaped invocation would be a link);
-	// only the backslash escape must make it invisible.
+	// UC-LC-9
+	// The target file EXISTS (so an unescaped invocation would be a link); only the
+	// backslash escape must make it invisible.
 	@Test
 	void testEscapedMacroProducesNoDocumentLink() throws Exception {
 		Files.writeString(tempDir.resolve("missing.adoc"), "= x\n");
@@ -67,8 +69,9 @@ public class EscapedMacroVisibilityTest {
 		assertTrue(!out.contains("<a href="), out);
 	}
 
-	// UC-LC-9 control: the same invocation without the escape IS a document link
-	// (the target file must exist - documentLink only resolves existing files)
+	// UC-LC-9
+	// Control: the same invocation without the escape IS a document link (the target
+	// file must exist - documentLink only resolves existing files).
 	@Test
 	void testUnescapedMacroStillProducesDocumentLink() throws Exception {
 		Files.writeString(tempDir.resolve("missing.adoc"), "= x\n");
