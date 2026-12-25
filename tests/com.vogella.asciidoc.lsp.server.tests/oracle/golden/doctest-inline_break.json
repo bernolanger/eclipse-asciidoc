@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Rubies are red, Topazes are blue."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Ruby is red. Java is black."
+        }
+      ]
+    }
+  ]
+}

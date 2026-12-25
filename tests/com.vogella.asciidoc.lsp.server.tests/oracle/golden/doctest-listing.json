@@ -1,0 +1,44 @@
+{
+  "blocks": [
+    {
+      "type": "listing",
+      "title": null,
+      "value": "echo -n \"Please enter your name: \"\nread name\necho \"Hello, $name!\""
+    },
+    {
+      "type": "listing",
+      "title": "Reading user input",
+      "value": "echo -n \"Please enter your name: \"\nread name\necho \"Hello, $name!\""
+    },
+    {
+      "type": "listing",
+      "title": null,
+      "value": "ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\""
+    },
+    {
+      "type": "listing",
+      "title": null,
+      "value": "echo -n \"Please enter your name: \"\nread name\necho \"Hello, $name!\""
+    },
+    {
+      "type": "listing",
+      "title": null,
+      "value": "5.times do\n  print \"Odelay!\"\nend"
+    },
+    {
+      "type": "listing",
+      "title": "Odelay!",
+      "value": "5.times do\n  print \"Odelay!\"\nend"
+    },
+    {
+      "type": "listing",
+      "title": null,
+      "value": "5.times do\n  print \"Odelay!\"\nend"
+    },
+    {
+      "type": "listing",
+      "title": null,
+      "value": "public class ApplicationConfigurationProvider extends HttpConfigurationProvider {\n\n   public Configuration getConfiguration(ServletContext context) {\n      return ConfigurationBuilder.begin()\n               .addRule()\n               .when(Direction.isInbound().and(Path.matches(\"/{path}\")))\n               .perform(Log.message(Level.INFO, \"Client requested path: {path}\"))\n               .where(\"path\").matches(\".*\");\n   }\n}"
+    }
+  ]
+}

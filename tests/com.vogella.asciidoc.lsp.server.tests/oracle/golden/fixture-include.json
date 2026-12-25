@@ -1,0 +1,47 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Before the include."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Included "
+        },
+        {
+          "kind": "strong",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "content"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "After the include."
+        }
+      ]
+    }
+  ]
+}

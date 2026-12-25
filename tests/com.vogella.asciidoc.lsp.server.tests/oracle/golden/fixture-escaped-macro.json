@@ -1,0 +1,34 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "link:missing.adoc[no link] stays literal."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "xref:intro[Intro] is literal too."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "real still works."
+        }
+      ]
+    }
+  ]
+}

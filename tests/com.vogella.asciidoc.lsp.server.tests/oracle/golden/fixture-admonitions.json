@@ -1,0 +1,54 @@
+{
+  "blocks": [
+    {
+      "type": "admonition",
+      "style": "NOTE",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a note."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "TIP",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a tip."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "IMPORTANT",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is important."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "WARNING",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a warning."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "CAUTION",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a caution."
+        }
+      ]
+    }
+  ]
+}

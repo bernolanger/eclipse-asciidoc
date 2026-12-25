@@ -1,0 +1,29 @@
+{
+  "blocks": [
+    {
+      "type": "image",
+      "title": null,
+      "target": "img/diagram.png"
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Inline appears here."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "image::still-missing.png[] without alt text."
+        }
+      ]
+    }
+  ]
+}

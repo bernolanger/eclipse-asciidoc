@@ -1,0 +1,34 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "© ® ™"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "a — b word—​word go…​ now →"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Sam’s test ⇒ ← ⇐"
+        }
+      ]
+    }
+  ]
+}

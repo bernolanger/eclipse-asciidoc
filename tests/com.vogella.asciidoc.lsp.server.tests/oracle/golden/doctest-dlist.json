@@ -1,0 +1,385 @@
+{
+  "blocks": [
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Asciidoctor"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "An implementation of the AsciiDoc processor in Ruby."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Asciidoc"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "A text document format for writing notes, documentation, articles, books, ebooks, slideshows, web pages, man pages and blogs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "About"
+            }
+          ],
+          "definitionInlines": []
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Authors"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions from many other individuals in Asciidoctor’s awesome community."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Definition without a description"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": ".Asciidoctor"
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "License"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "MIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "License"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "MIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "What is Asciidoctor?"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "An implementation of the AsciiDoc processor in Ruby."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "What is the answer to the Ultimate Question?"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "What is Asciidoctor?"
+            }
+          ],
+          "definitionInlines": []
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Who is behind Asciidoctor?"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions from many other individuals in Asciidoctor’s awesome community."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Who knows the answer?"
+            }
+          ],
+          "definitionInlines": []
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "What is the answer to the Ultimate Question?"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "What is the answer to the Ultimate Question?"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Hard drive"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Permanent storage for operating system and/or user files."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "RAM"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Temporarily stores information the CPU uses during operation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Hard drive"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Permanent storage for operating system and/or user files."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "RAM"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Temporarily stores information the CPU uses during operation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Hard drive"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Permanent storage for operating system and/or user files."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "RAM"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Temporarily stores information the CPU uses during operation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Hard drive"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Permanent storage for operating system and/or user files."
+            }
+          ]
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "RAM"
+            }
+          ],
+          "definitionInlines": [
+            {
+              "kind": "text",
+              "value": "Temporarily stores information the CPU uses during operation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "dlist",
+      "items": [
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Operating Systems"
+            }
+          ],
+          "definitionInlines": []
+        },
+        {
+          "termInlines": [
+            {
+              "kind": "text",
+              "value": "Cloud Providers"
+            }
+          ],
+          "definitionInlines": []
+        }
+      ]
+    }
+  ]
+}

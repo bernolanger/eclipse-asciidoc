@@ -1,0 +1,54 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Paragraphs don’t require any special markup in AsciiDoc. A paragraph is just one or more lines of consecutive text."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "To begin a new paragraph, separate it by at least one blank line."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": "Paragraphs",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Paragraphs don’t require any special markup in AsciiDoc. A paragraph is just one or more lines of consecutive text."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "To begin a new paragraph, separate it by at least one blank line."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Paragraphs don’t require any special markup in AsciiDoc. A paragraph is just one or more lines of consecutive text."
+        }
+      ]
+    }
+  ]
+}

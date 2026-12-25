@@ -1,0 +1,49 @@
+{
+  "blocks": [
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": "A mountain sunset",
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    },
+    {
+      "type": "image",
+      "title": null,
+      "target": "sunset.jpg"
+    }
+  ]
+}

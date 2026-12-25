@@ -1,0 +1,12 @@
+{
+  "name": "asciidoc-oracle-goldens",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dev-time Asciidoctor oracle that generates the golden JSON files diffed offline by OracleGoldenTest. NOT a test runtime dependency (plan D2/D3).",
+  "scripts": {
+    "generate": "node generate-goldens.cjs"
+  },
+  "dependencies": {
+    "@asciidoctor/core": "^4.4.0"
+  }
+}

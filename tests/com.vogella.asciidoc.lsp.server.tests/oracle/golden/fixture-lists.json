@@ -1,0 +1,184 @@
+{
+  "blocks": [
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Unordered item one"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Unordered item two"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "ulist",
+              "items": [
+                {
+                  "inlines": [
+                    {
+                      "kind": "text",
+                      "value": "Nested item"
+                    }
+                  ],
+                  "blocks": [
+                    {
+                      "type": "ulist",
+                      "items": [
+                        {
+                          "inlines": [
+                            {
+                              "kind": "text",
+                              "value": "Deeper nested"
+                            }
+                          ],
+                          "blocks": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Back to top level"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "olist",
+              "items": [
+                {
+                  "inlines": [
+                    {
+                      "kind": "text",
+                      "value": "Ordered item one"
+                    }
+                  ],
+                  "blocks": []
+                },
+                {
+                  "inlines": [
+                    {
+                      "kind": "text",
+                      "value": "Ordered item two"
+                    }
+                  ],
+                  "blocks": [
+                    {
+                      "type": "olist",
+                      "items": [
+                        {
+                          "inlines": [
+                            {
+                              "kind": "text",
+                              "value": "Nested ordered"
+                            }
+                          ],
+                          "blocks": [
+                            {
+                              "type": "dlist",
+                              "items": [
+                                {
+                                  "termInlines": [
+                                    {
+                                      "kind": "text",
+                                      "value": "Term one"
+                                    }
+                                  ],
+                                  "definitionInlines": [
+                                    {
+                                      "kind": "text",
+                                      "value": "Definition of term one"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "termInlines": [
+                                    {
+                                      "kind": "text",
+                                      "value": "Term two"
+                                    }
+                                  ],
+                                  "definitionInlines": [
+                                    {
+                                      "kind": "text",
+                                      "value": "Definition two"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Completed task"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Open task"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "[-] Skipped task"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Item with continuation this text continues the item"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Next item"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

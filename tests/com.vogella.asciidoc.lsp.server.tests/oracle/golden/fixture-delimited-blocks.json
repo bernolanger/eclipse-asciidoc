@@ -1,0 +1,75 @@
+{
+  "blocks": [
+    {
+      "type": "listing",
+      "title": "Listing title",
+      "value": "plain listing content\nsecond line"
+    },
+    {
+      "type": "literal",
+      "title": "Literal title",
+      "value": "literal *text* with _markup_"
+    },
+    {
+      "type": "example",
+      "title": "Example title",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Example paragraph with "
+            },
+            {
+              "kind": "strong",
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "bold"
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "value": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "title": "Quote title",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "A quoted passage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sidebar",
+      "title": "Passage title",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Passage content with a | pipe."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

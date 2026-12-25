@@ -1,0 +1,62 @@
+{
+  "blocks": [
+    {
+      "type": "example",
+      "title": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Sample document",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "The document header is useful, but not required."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "example",
+      "title": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "strong",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "bold with "
+            },
+            {
+              "kind": "em",
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "italic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": " and "
+        },
+        {
+          "kind": "code",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "em",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "double"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": " vs "
+        },
+        {
+          "kind": "em",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "snake_case_word stays plain"
+        }
+      ]
+    }
+  ]
+}

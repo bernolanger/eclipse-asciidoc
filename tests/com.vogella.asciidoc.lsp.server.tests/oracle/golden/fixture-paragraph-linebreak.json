@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "First line with a hard line break second line of the same paragraph."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "A separate paragraph follows."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Use *Stars\\* carefully - no strong element here."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "The escaped reference {name} stays literal."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Two backslashes yield one: a\\\\b. Paths survive: C:\\dir\\file.txt"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "A literal plus: \\+ is just a plus, not a passthrough."
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Escaped heading *title\\*",
+      "blocks": []
+    }
+  ]
+}

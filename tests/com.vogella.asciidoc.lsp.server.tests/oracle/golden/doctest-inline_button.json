@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "OK"
+        }
+      ]
+    }
+  ]
+}

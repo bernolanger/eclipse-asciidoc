@@ -1,0 +1,47 @@
+{
+  "blocks": [
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "One"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Two with continuation"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "title": null,
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "Paragraph in the item."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Three"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

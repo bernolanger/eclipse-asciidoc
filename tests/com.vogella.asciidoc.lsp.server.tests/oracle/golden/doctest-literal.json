@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "type": "literal",
+      "title": null,
+      "value": "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual\nabsolutely fatal: operation initiation lost in the dodecahedron of doom\nwould you like to die again? y/n"
+    },
+    {
+      "type": "literal",
+      "title": "Die again?",
+      "value": "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual\nabsolutely fatal: operation initiation lost in the dodecahedron of doom\nwould you like to die again? y/n"
+    },
+    {
+      "type": "literal",
+      "title": null,
+      "value": "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual\nabsolutely fatal: operation initiation lost in the dodecahedron of doom\nwould you like to die again? y/n"
+    },
+    {
+      "type": "literal",
+      "title": null,
+      "value": "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual\nabsolutely fatal: operation initiation lost in the dodecahedron of doom\nwould you like to die again? y/n"
+    }
+  ]
+}

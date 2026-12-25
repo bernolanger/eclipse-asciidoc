@@ -1,0 +1,296 @@
+{
+  "blocks": [
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Edgar Allen Poe"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Sheri S. Tepper"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Bill Bryson"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Edgar Allen Poe"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Sheri S. Tepper"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Bill Bryson"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Edgar Allen Poe"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Sheri S. Tepper"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Bill Bryson"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "level 1"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "ulist",
+              "items": [
+                {
+                  "inlines": [
+                    {
+                      "kind": "text",
+                      "value": "level 2"
+                    }
+                  ],
+                  "blocks": [
+                    {
+                      "type": "ulist",
+                      "items": [
+                        {
+                          "inlines": [
+                            {
+                              "kind": "text",
+                              "value": "level 3"
+                            }
+                          ],
+                          "blocks": [
+                            {
+                              "type": "ulist",
+                              "items": [
+                                {
+                                  "inlines": [
+                                    {
+                                      "kind": "text",
+                                      "value": "level 4"
+                                    }
+                                  ],
+                                  "blocks": [
+                                    {
+                                      "type": "ulist",
+                                      "items": [
+                                        {
+                                          "inlines": [
+                                            {
+                                              "kind": "text",
+                                              "value": "level 5"
+                                            }
+                                          ],
+                                          "blocks": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "inlines": [
+                    {
+                      "kind": "text",
+                      "value": "level 2"
+                    }
+                  ],
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Every list item has at least one paragraph of content, which may be wrapped, even using a hanging indent."
+            }
+          ],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "title": null,
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "Additional paragraphs or blocks are adjoined by putting a list continuation on a line adjacent to both blocks."
+                }
+              ]
+            },
+            {
+              "type": "dlist",
+              "items": [
+                {
+                  "termInlines": [
+                    {
+                      "kind": "text",
+                      "value": "list continuation"
+                    }
+                  ],
+                  "definitionInlines": [
+                    {
+                      "kind": "text",
+                      "value": "a plus sign ("
+                    },
+                    {
+                      "kind": "code",
+                      "inlines": [
+                        {
+                          "kind": "text",
+                          "value": "+"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "text",
+                      "value": ") on a line by itself"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "A literal paragraph does not require a list continuation."
+            }
+          ],
+          "blocks": [
+            {
+              "type": "literal",
+              "title": null,
+              "value": "$ gem install asciidoctor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ulist",
+      "items": [
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "checked"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "also checked"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "not checked"
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "normal list item"
+            }
+          ],
+          "blocks": []
+        }
+      ]
+    }
+  ]
+}

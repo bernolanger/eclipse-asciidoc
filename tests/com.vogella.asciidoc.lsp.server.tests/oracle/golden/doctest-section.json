@@ -1,0 +1,197 @@
+{
+  "blocks": [
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Section Level 1",
+      "blocks": [
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Section Level 2",
+          "blocks": [
+            {
+              "type": "section",
+              "level": 4,
+              "title": "Section Level 3",
+              "blocks": [
+                {
+                  "type": "section",
+                  "level": 5,
+                  "title": "Section Level 4",
+                  "blocks": [
+                    {
+                      "type": "section",
+                      "level": 6,
+                      "title": "Section Level 5",
+                      "blocks": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Section Level 1",
+      "blocks": [
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Section Level 2",
+          "blocks": [
+            {
+              "type": "section",
+              "level": 4,
+              "title": "Section Level 3",
+              "blocks": [
+                {
+                  "type": "section",
+                  "level": 5,
+                  "title": "Section Level 4",
+                  "blocks": [
+                    {
+                      "type": "section",
+                      "level": 6,
+                      "title": "Section Level 5",
+                      "blocks": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Section Level 2",
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Section Title",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Section Title",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Title with anchor",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Linked title",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Linked title with anchor",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Introduction to Asciidoctor",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Quick Starts",
+      "blocks": [
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Usage",
+          "blocks": [
+            {
+              "type": "section",
+              "level": 4,
+              "title": "Using the Command Line Interface",
+              "blocks": [
+                {
+                  "type": "section",
+                  "level": 5,
+                  "title": "Processing Your Content",
+                  "blocks": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Syntax",
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Terms and Concepts",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Introduction to Asciidoctor",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Quick Starts",
+      "blocks": [
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Usage",
+          "blocks": [
+            {
+              "type": "section",
+              "level": 4,
+              "title": "Using the Command Line Interface",
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Syntax",
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Terms and Concepts",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Section Level 1",
+      "blocks": []
+    }
+  ]
+}

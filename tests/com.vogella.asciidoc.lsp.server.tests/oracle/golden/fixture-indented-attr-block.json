@@ -1,0 +1,44 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Paragraph before."
+        }
+      ]
+    },
+    {
+      "type": "literal",
+      "title": null,
+      "value": "[foo]"
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Paragraph after."
+        }
+      ]
+    },
+    {
+      "type": "literal",
+      "title": null,
+      "value": "  [[indented-anchor]]\nStill a plain paragraph - indented anchors and id lines are not block constructs."
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "End."
+        }
+      ]
+    }
+  ]
+}

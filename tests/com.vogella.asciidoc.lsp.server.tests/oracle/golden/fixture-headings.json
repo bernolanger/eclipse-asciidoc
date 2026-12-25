@@ -1,0 +1,34 @@
+{
+  "blocks": [
+    {
+      "type": "section",
+      "level": 2,
+      "title": "First Section",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Second Section",
+      "blocks": [
+        {
+          "type": "section",
+          "level": 3,
+          "title": "Third Section",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "title": null,
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "Normal paragraph after headings."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

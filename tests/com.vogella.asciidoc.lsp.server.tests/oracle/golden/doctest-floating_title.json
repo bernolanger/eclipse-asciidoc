@@ -1,0 +1,46 @@
+{
+  "blocks": [
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Discrete Title Level 1",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 3,
+      "title": "Discrete Title Level 2",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 4,
+      "title": "Discrete Title Level 3",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 5,
+      "title": "Discrete Title Level 4",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 6,
+      "title": "Discrete Title Level 5",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 2,
+      "title": "Discrete Title Level 1",
+      "blocks": []
+    },
+    {
+      "type": "section",
+      "level": 3,
+      "title": "Discrete Title Level 2",
+      "blocks": []
+    }
+  ]
+}

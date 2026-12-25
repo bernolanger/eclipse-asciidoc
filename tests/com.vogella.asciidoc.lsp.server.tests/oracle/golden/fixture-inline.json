@@ -1,0 +1,154 @@
+{
+  "blocks": [
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "strong",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "Bold"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": " and "
+        },
+        {
+          "kind": "strong",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "star-bold"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "em",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "italic"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": " and "
+        },
+        {
+          "kind": "em",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "underscore-italic"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": ", "
+        },
+        {
+          "kind": "code",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "monospace"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Highlight "
+        },
+        {
+          "kind": "mark",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "marked"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": ", superscript 2"
+        },
+        {
+          "kind": "sup",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "10"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": ", subscript H"
+        },
+        {
+          "kind": "sub",
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "value": "O, literal as_is."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "A bare URL https://example.org/page?x=1#y renders as link."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Link to section and [custom-anchor] plus with label."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "title": null,
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "Unresolved cross reference [nowhere] stays visible."
+        }
+      ]
+    }
+  ]
+}

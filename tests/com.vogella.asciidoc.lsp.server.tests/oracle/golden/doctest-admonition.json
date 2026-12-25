@@ -1,0 +1,304 @@
+{
+  "blocks": [
+    {
+      "type": "admonition",
+      "style": "NOTE",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a note."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "NOTE",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a note with title."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "NOTE",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a note with id and role."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "NOTE",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "This is a note with complex content."
+            }
+          ]
+        },
+        {
+          "type": "ulist",
+          "items": [
+            {
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "It contains a list."
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "TIP",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a tip."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "TIP",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a tip with title."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "TIP",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a tip with id and role."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "TIP",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "This is a tip with complex content."
+            }
+          ]
+        },
+        {
+          "type": "ulist",
+          "items": [
+            {
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "It contains a list."
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "IMPORTANT",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is an important notice."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "IMPORTANT",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is an important notice with title."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "IMPORTANT",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is an important notice with id and role."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "IMPORTANT",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "This is an important notice with complex content."
+            }
+          ]
+        },
+        {
+          "type": "ulist",
+          "items": [
+            {
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "It contains a list."
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "CAUTION",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a caution."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "CAUTION",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a caution with title."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "CAUTION",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a caution with id and role."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "CAUTION",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "This is a caution with complex content."
+            }
+          ]
+        },
+        {
+          "type": "ulist",
+          "items": [
+            {
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "It contains a list."
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "WARNING",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a warning."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "WARNING",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a warning with title."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "WARNING",
+      "inlines": [
+        {
+          "kind": "text",
+          "value": "This is a warning with id and role."
+        }
+      ]
+    },
+    {
+      "type": "admonition",
+      "style": "WARNING",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "inlines": [
+            {
+              "kind": "text",
+              "value": "This is a warning with complex content."
+            }
+          ]
+        },
+        {
+          "type": "ulist",
+          "items": [
+            {
+              "inlines": [
+                {
+                  "kind": "text",
+                  "value": "It contains a list."
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
