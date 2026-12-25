@@ -1,6 +1,6 @@
 = Syntax Coverage Architecture
 
-*Status: ❌ specified* ·Feature: link:syntax-coverage.md[syntax-coverage.md] ·Technical home: `bundles/com.vogella.asciidoc.lsp.server` (package `com.vogella.asciidoc.lsp.server`)
+*Status: ✅ done (UC-LC-10-Teil offen: Oracle-KNOWN_DELTAS + cross-line-Skip, see open points)* ·Feature: link:syntax-coverage.md[syntax-coverage.md] ·Technical home: `bundles/com.vogella.asciidoc.lsp.server` (packages `com.vogella.asciidoc.lsp.server`, `…server.parser`, `…server.render`)
 
 == Responsibility split
 
@@ -17,7 +17,7 @@ flowchart TD
 ```
 
 * *SharedParser* turns document text into a *BlockTree*: blocks (paragraph, list with nested items, table, delimited block, section, admonition, image, include, comment, …) whose inline content is a list of *token spans* (text, escape, passthrough, quote, attribute ref, replacement, macro, link). Block-start decisions live once, in a rule table, so each past block-parsing bug becomes a one-line decision plus one test.
-* *InlineTokenizer* runs the substitution pipeline in spec order: extract passthroughs as placeholders → special characters (backslash escapes) → quotes → attribute references → replacements → macros → post-replacements; passthrough content is re-inserted per its substitution level. Every token span carries its source offsets, so LSP ranges stay exact.
+* *InlineTokenizer* runs the substitution pipeline in spec order: extract passthroughs as placeholders → special characters (backslash escapes) → quotes → attribute references → replacements (incl. post-replacements, e.g. Sam's→’) → macros; passthrough content is re-inserted per its substitution level. Every token span carries its source offsets, so LSP ranges stay exact.
 * *HtmlRenderer* renders the tree to HTML; the regex chain and the sentinel-character placeholders are gone. The visible output contract (classes, structure) stays as documented in features.adoc except where syntax-coverage.md changes it.
 * *DocumentModel* becomes a facade over the tree: headings, anchors, macros and attributes are derived from it instead of re-scanned with own patterns.
 
@@ -40,17 +40,15 @@ Existing hand-written tests stay as regression; every UC in the feature doc gets
 
 === Coverage matrix (living table, updated per increment)
 
-[cols="2,1,3"]
-|===
-|Source |State |Note
-
-|TCK block/paragraph, block/section, block/list, inline/span/strong |❓ planned |vendored subset
-|TCK block/header, block/sidebar, block/listing |❓ planned |check at vendoring time
-|TCK preprocessor/conditional, ifeval |excluded |conditionals out of scope (R-scope)
-|TCK inline quotes/passthrough/macros |n/a |no TCK tests exist yet (alpha)
-|asciidoctor-doctest examples |❓ planned |MIT, vendored with attribution
-|Asciidoctor oracle goldens (new constructs) |❓ planned |generated in dev, committed
-|===
+| Source | State | Note |
+|---|---|---|
+| TCK block/paragraph, block/section, block/list, inline/span/strong | ✅ vendored + ported | TckBlockInlinePortTest + TckStrongPortTest; 1 Skip: cross-line strong span (tokenization is line-based, open point) |
+| TCK block/header, block/sidebar, block/listing | ✅ vendored + ported | checked at vendoring time; header-recursive fix included |
+| TCK preprocessor/conditional, ifeval, include | excluded | conditionals/regional includes out of scope (feature doc) |
+| TCK inline quotes/passthrough/macros | n/a | no TCK tests exist yet (alpha, verified 2026-12) |
+| asciidoctor-doctest examples | ✅ vendored (22 files) | MIT, attribution in scripts/oracle; preprocessor-dependent files excluded |
+| Asciidoctor oracle goldens (new constructs) | ✅ generated + committed | scripts/oracle (dev-time, Node), OracleGoldenTest diffs offline: 30 pass, 13 KNOWN_DELTAS with reasons in the test (user decision open) |
+| Bug/edge fixtures (fixture pairs) | ✅ baseline + goldens | 21 fixture goldens; plus-standalone baseline updated deliberately per R-LC-6 |
 
 == Implementation increments (each builds green)
 
