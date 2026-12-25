@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 
 import com.vogella.asciidoc.lsp.server.parser.Block;
 import com.vogella.asciidoc.lsp.server.parser.BlockTree;
+import com.vogella.asciidoc.lsp.server.parser.InlineTokenizer;
 import com.vogella.asciidoc.lsp.server.parser.SharedParser;
 
 /**
@@ -406,8 +407,8 @@ public class AsciidocHtmlRenderer {
 	String inline(String raw) {
 		if (raw == null)
 			return "";
-		String substituted = substituteAttributes(raw);
-		return applyInline(substituted);
+		InlineTokenizer.Tokenized tk = InlineTokenizer.tokenize(raw);
+		return tk.restore(applyInline(substituteAttributes(tk.text())));
 	}
 
 	private String applyInline(String s) {

@@ -1,0 +1,13 @@
+= Escaping and Literal Text
+
+:name: value
+
+Use \*Stars\* carefully - no strong element here.
+
+The escaped reference \{name} stays literal.
+
+Two backslashes yield one: a\\b. Paths survive: C:\dir\file.txt
+
+A literal plus: \+ is just a plus, not a passthrough.
+
+== Escaped heading \*title\*

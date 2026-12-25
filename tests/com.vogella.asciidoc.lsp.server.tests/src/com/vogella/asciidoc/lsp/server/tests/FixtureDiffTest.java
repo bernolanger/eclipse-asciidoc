@@ -58,7 +58,10 @@ public class FixtureDiffTest {
 				"plus-standalone",
 				// R-LC-8: indented "[attr]"-type lines used to hang the parser (starts match RAW,
 				// breaksParagraph STRIPPED); they must degrade to plain paragraph text.
-				"indented-attr-block");
+				"indented-attr-block",
+				// Inc 4a (R-LC-1/R-LC-2, UC-LC-1..4): backslash escapes and inline passthroughs.
+				"escaping",
+				"passthroughs");
 	}
 
 	@TempDir

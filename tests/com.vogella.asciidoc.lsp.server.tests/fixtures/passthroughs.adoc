@@ -1,0 +1,11 @@
+= Passthroughs
+
++++<b>raw</b>+++ passes through as raw HTML.
+
+pass:[<i>italic</i>] keeps its markup.
+
++<b>bold</b>+ becomes escaped character data.
+
+++double++ plus: <kept as character data>.
+
+No formatting inside: +++**not bold**+++ and +*no em+.
