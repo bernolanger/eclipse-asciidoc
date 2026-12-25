@@ -1,0 +1,9 @@
+**Bold** and *star-bold*, __italic__ and _underscore-italic_, `monospace`.
+
+Highlight #marked#, superscript 2^10^, subscript H~2~O, literal +as_is+.
+
+A bare URL https://example.org/page?x=1#y renders as link.
+
+xref:second-section[Link to section] and <<custom-anchor>> plus <<custom-anchor,with label>>.
+
+Unresolved cross reference <<nowhere>> stays visible.

@@ -1,0 +1,25 @@
+.Listing title
+----
+plain listing content
+second line
+----
+
+.Literal title
+....
+literal *text* with _markup_
+....
+
+.Example title
+====
+Example paragraph with **bold**.
+====
+
+.Quote title
+____
+A quoted passage.
+____
+
+.Passage title
+****
+Passage content with a | pipe.
+****

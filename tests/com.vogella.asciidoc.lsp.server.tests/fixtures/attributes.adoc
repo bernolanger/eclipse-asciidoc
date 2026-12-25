@@ -1,0 +1,9 @@
+:product: AsciiDoc Language Server
+:author: Jon Doe
+:deprecated!:
+
+Published with {product} by {author}.
+
+Unset attribute stays: {deprecated} end.
+
+Unicode: © 2026 — Größe, schön.

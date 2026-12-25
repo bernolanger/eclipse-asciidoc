@@ -1,0 +1,4 @@
+First line with a hard line break +
+second line of the same paragraph.
+
+A separate paragraph follows.

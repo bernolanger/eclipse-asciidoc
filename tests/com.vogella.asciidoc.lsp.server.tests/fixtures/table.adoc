@@ -1,0 +1,10 @@
+[cols="1,2"]
+|===
+|Name |Description
+
+|Alpha
+|First row
+
+|Beta
+|Second row
+|===

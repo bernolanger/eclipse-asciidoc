@@ -1,0 +1,108 @@
+package com.vogella.asciidoc.lsp.server.tests;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.io.TempDir;
+
+import com.vogella.asciidoc.lsp.server.render.AsciidocHtmlRenderer;
+import com.vogella.asciidoc.lsp.server.render.RenderOptions;
+
+/**
+ * Characterization baseline for {@link AsciidocHtmlRenderer}: every fixture pair
+ * fixtures/&lt;name&gt;.adoc + fixtures/&lt;name&gt;.expected.html pins the CURRENT renderer output
+ * (plan decision D5 - the expected files document the behavior as it is today, they are not a
+ * spec). Behavior changes must come with a documented update of the expected file, so every
+ * change is visible as a fixture diff.
+ *
+ * Fixture names are an explicit list (plan decision D4 - no classpath scanning). Dynamic tests
+ * instead of @ParameterizedTest because junit-jupiter-params is not on the target platform and
+ * the test bundle manifest stays unchanged.
+ *
+ * Convention: fixtures may include::include-part.adoc[]; the harness writes that file into the
+ * temp baseDir before rendering, so includes resolve the same way in every test run.
+ *
+ * Deliberately NOT in the baseline corpus: the {@code link:} macro. "link:https://..." is
+ * mangled by the current bare-URL pass and "link:&lt;file&gt;[...]" would embed the
+ * machine-specific temp baseDir URI (non-deterministic expected output). Characterized in
+ * increment 4 when the InlineTokenizer replaces the regex chain.
+ */
+public class FixtureDiffTest {
+
+	/** Explicit fixture list (D4): one entry per core construct of the baseline corpus. */
+	static List<String> fixtureNames() {
+		return List.of(
+				"headings",
+				"paragraph-linebreak",
+				"attributes",
+				"table",
+				"lists",
+				"delimited-blocks",
+				"admonitions",
+				"image",
+				"include",
+				"comment-thematic-break",
+				"inline",
+				"plus-standalone");
+	}
+
+	@TempDir
+	Path tempDir;
+
+	@TestFactory
+	Stream<DynamicTest> fixtureRendersAsExpected() {
+		return fixtureNames().stream().map(name -> DynamicTest.dynamicTest(name, () -> {
+			String input = loadFixture(name + ".adoc");
+			String expected = loadFixture(name + ".expected.html");
+			Files.writeString(tempDir.resolve("include-part.adoc"), "Included **content**.\n",
+					StandardCharsets.UTF_8);
+
+			String actual = new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir));
+
+			assertEquals(expected, actual, "fixture " + name + " differs from baseline");
+		}));
+	}
+
+	/**
+	 * Loads a fixture resource: classloader first (bundle jar / bin dir in Tycho runs),
+	 * fallback walks up from the working directory to the test bundle source location
+	 * (plan section 7). Package-visible for reuse in {@link FuzzRobustnessTest}.
+	 */
+	static String loadFixture(String relativePath) throws IOException {
+		String resource = "/fixtures/" + relativePath;
+		try (InputStream in = FixtureDiffTest.class.getResourceAsStream(resource)) {
+			if (in != null) {
+				return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+			}
+		}
+		Path fromDisk = locateOnDisk(relativePath);
+		if (fromDisk != null) {
+			return Files.readString(fromDisk, StandardCharsets.UTF_8);
+		}
+		return fail("fixture not found on classpath (" + resource + ") or below "
+				+ Path.of("").toAbsolutePath());
+	}
+
+	private static Path locateOnDisk(String relativePath) {
+		Path dir = Path.of("").toAbsolutePath();
+		while (dir != null) {
+			Path candidate = dir.resolve("tests/com.vogella.asciidoc.lsp.server.tests/fixtures")
+					.resolve(relativePath);
+			if (Files.isRegularFile(candidate)) {
+				return candidate;
+			}
+			dir = dir.getParent();
+		}
+		return null;
+	}
+}

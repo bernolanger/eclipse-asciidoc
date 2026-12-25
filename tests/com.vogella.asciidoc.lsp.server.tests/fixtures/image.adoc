@@ -1,0 +1,5 @@
+image::img/diagram.png[Architecture diagram]
+
+Inline image:img/logo.png[Logo] appears here.
+
+image::still-missing.png[] without alt text.

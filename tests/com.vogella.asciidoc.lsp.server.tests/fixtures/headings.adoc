@@ -1,0 +1,12 @@
+= Document Title
+:toc:
+
+== First Section
+
+[[custom-anchor]]
+== Second Section
+
+[#block-id]
+=== Third Section
+
+Normal paragraph after headings.

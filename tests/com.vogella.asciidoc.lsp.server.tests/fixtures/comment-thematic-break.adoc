@@ -1,0 +1,18 @@
+// Single line comment, invisible in output.
+
+Visible paragraph.
+
+////
+Multi line
+comment block
+////
+
+Another paragraph.
+
+<<<
+
+After page break marker.
+
+'''
+
+After thematic break.
