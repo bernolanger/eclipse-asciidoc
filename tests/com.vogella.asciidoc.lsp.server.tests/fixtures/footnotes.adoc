@@ -1,0 +1,5 @@
+First note footnote:note1[Reusable *note*].
+
+Second note footnote:[Plain note].
+
+Reuse footnote:note1[] here.

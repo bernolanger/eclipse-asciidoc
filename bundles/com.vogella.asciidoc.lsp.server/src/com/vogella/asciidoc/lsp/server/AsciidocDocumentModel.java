@@ -184,7 +184,8 @@ public class AsciidocDocumentModel {
 				case XREF, ANCHOR -> macros.add(new Macro("xref", target, label, line, macro.srcStart(), macro.srcEnd()));
 				case IMAGE -> macros.add(new Macro("image", target, label, line, macro.srcStart(), macro.srcEnd()));
 				case INCLUDE -> macros.add(new Macro("include", target, label, line, macro.srcStart(), macro.srcEnd()));
-				case KBD, BTN, MENU -> {
+				case KBD, BTN, MENU, FOOTNOTE -> {
+					// footnotes are not LSP macros (no link/xref semantics)
 				}
 				}
 			}

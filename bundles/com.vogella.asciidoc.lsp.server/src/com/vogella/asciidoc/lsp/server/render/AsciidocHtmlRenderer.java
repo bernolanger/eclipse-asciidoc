@@ -40,6 +40,9 @@ public class AsciidocHtmlRenderer {
 
 	private final Map<String, String> attributes = new LinkedHashMap<>();
 	private final List<Section> sections = new ArrayList<>();
+	/** Endnote texts in definition order (R-LC-5); reused footnotes keep their original number. */
+	private final List<String> footnotes = new ArrayList<>();
+	private final Map<String, Integer> footnoteIds = new LinkedHashMap<>();
 	private RenderOptions options;
 	private boolean preambleMarked;
 
@@ -48,9 +51,12 @@ public class AsciidocHtmlRenderer {
 		this.attributes.clear();
 		this.sections.clear();
 		this.preambleMarked = false;
+		this.footnotes.clear();
+		this.footnoteIds.clear();
 		BlockTree tree = SharedParser.parse(text == null ? "" : text, options);
 		StringBuilder body = new StringBuilder();
 		renderBlocks(tree, true, body);
+		body.append(footnoteSection());
 		return page(insertToc(body.toString()));
 	}
 
@@ -229,12 +235,14 @@ public class AsciidocHtmlRenderer {
 			out.append(TOC_AT_PREAMBLE).append("\n");
 			preambleMarked = true;
 		}
+		// R-LC-5: footnotes in headings are not supported - they render as plain text there.
+		String title = inlineNoFootnotes(heading.title());
 		out.append("<h").append(heading.level()).append(" id=\"").append(escape(heading.id())).append("\">")
-				.append(inline(heading.title())).append("</h").append(heading.level()).append(">\n");
+				.append(title).append("</h").append(heading.level()).append(">\n");
 		if (heading.level() == 1 && topLevel) {
 			out.append(TOC_AT_HEADER).append("\n");
 		} else if (heading.section()) {
-			sections.add(new Section(heading.level(), heading.id(), inline(heading.title())));
+			sections.add(new Section(heading.level(), heading.id(), title));
 		}
 	}
 
@@ -300,6 +308,11 @@ public class AsciidocHtmlRenderer {
 			for (Block.Tail tail : item.tails()) {
 				if (tail instanceof Block.TailNested nested) {
 					renderBlock(nested.list(), false, out);
+				} else if (tail instanceof Block.TailContinuation continuation) {
+					// R-LC-6/UC-LC-8: the "+"-attached paragraph lives inside the item
+					out.append("<div class=\"paragraph\">");
+					appendParagraph(out, continuation.lines(), null);
+					out.append("</div>\n");
 				} else {
 					out.append(" ").append(inline(((Block.TailWrapped) tail).text()));
 				}
@@ -411,7 +424,18 @@ public class AsciidocHtmlRenderer {
 		return serializeNodes(InlineTokenizer.tokenize(raw, attributes));
 	}
 
+	/** Heading variant (R-LC-5): footnotes stay literal text and are not collected. */
+	private String inlineNoFootnotes(String raw) {
+		if (raw == null)
+			return "";
+		return serializeNodes(InlineTokenizer.tokenize(raw, attributes), false);
+	}
+
 	private String serializeNodes(List<InlineNode> nodes) {
+		return serializeNodes(nodes, true);
+	}
+
+	private String serializeNodes(List<InlineNode> nodes, boolean collectFootnotes) {
 		StringBuilder sb = new StringBuilder();
 		for (InlineNode node : nodes) {
 			if (node instanceof InlineNode.Raw rawNode) {
@@ -420,12 +444,13 @@ public class AsciidocHtmlRenderer {
 				sb.append(InlineTokenizer.escapeCharacterData(literal.text()));
 			} else if (node instanceof InlineNode.Markup markup) {
 				sb.append('<').append(markup.tag()).append('>');
-				sb.append(serializeNodes(markup.children()));
+				sb.append(serializeNodes(markup.children(), collectFootnotes));
 				sb.append("</").append(markup.tag()).append('>');
 			} else if (node instanceof InlineNode.Passthrough passthrough) {
 				sb.append(renderPassthrough(passthrough));
 			} else if (node instanceof InlineNode.Macro macro) {
-				sb.append(renderMacro(macro));
+				boolean footnoteLiteral = !collectFootnotes && macro.kind() == InlineNode.MacroKind.FOOTNOTE;
+				sb.append(footnoteLiteral ? macro.matched() : renderMacro(macro));
 			}
 		}
 		return sb.toString();
@@ -456,6 +481,11 @@ public class AsciidocHtmlRenderer {
 	}
 
 	private String renderMacro(InlineNode.Macro macro) {
+		if (macro.kind() == InlineNode.MacroKind.FOOTNOTE) {
+			// handled before target/label serialization: nested footnotes in footnote
+			// text must stay literal (they are not collected either)
+			return renderFootnote(macro);
+		}
 		String target = serializeNodes(macro.target());
 		String label = serializeNodes(macro.label());
 		switch (macro.kind()) {
@@ -502,6 +532,47 @@ public class AsciidocHtmlRenderer {
 			href = p.toUri().toString() + (parts.length > 1 ? "#" + parts[1] : "");
 		}
 		return "<a href=\"" + href + "\">" + txt + "</a>";
+	}
+
+	/**
+	 * R-LC-5: footnote definition/reference. A known id (with or without text) reuses the
+	 * original number and ignores the text; an id-less invocation with text defines a new
+	 * endnote; {@code footnote:[]} and references to undefined ids degrade to literal text
+	 * (R-LC-8). The footnote text is serialized with markup processed, nested footnotes
+	 * inside it stay literal.
+	 */
+	private String renderFootnote(InlineNode.Macro macro) {
+		String id = InlineTokenizer.plainText(macro.target());
+		if (!id.isEmpty() && footnoteIds.containsKey(id)) {
+			return footnoteRef(footnoteIds.get(id));
+		}
+		if (macro.label().isEmpty()) {
+			return macro.matched();
+		}
+		String text = serializeNodes(macro.label(), false);
+		int number = footnotes.size() + 1;
+		footnotes.add(text);
+		if (!id.isEmpty()) {
+			footnoteIds.put(id, number);
+		}
+		return footnoteRef(number);
+	}
+
+	private String footnoteRef(int number) {
+		return "<sup class=\"footnote\" id=\"fnref-" + number + "\"><a href=\"#fn-" + number + "\">" + number
+				+ "</a></sup>";
+	}
+
+	/** The endnote list at the document end (R-LC-5), empty when the document has none. */
+	private String footnoteSection() {
+		if (footnotes.isEmpty()) {
+			return "";
+		}
+		StringBuilder sb = new StringBuilder("<div class=\"footnotes\">\n<hr>\n<ol>\n");
+		for (int k = 0; k < footnotes.size(); k++) {
+			sb.append("<li id=\"fn-").append(k + 1).append("\">").append(footnotes.get(k)).append("</li>\n");
+		}
+		return sb.append("</ol>\n</div>\n").toString();
 	}
 
 	private String resolveImage(String target) {

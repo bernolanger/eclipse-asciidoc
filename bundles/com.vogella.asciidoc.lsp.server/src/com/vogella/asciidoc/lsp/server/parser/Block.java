@@ -107,8 +107,8 @@ public sealed interface Block {
 		UNCHECKED
 	}
 
-	/** Source-ordered tail of a list item: nested list or wrapped continuation text. */
-	sealed interface Tail permits TailNested, TailWrapped {
+	/** Source-ordered tail of a list item: nested list, wrapped text or a continuation paragraph. */
+	sealed interface Tail permits TailNested, TailWrapped, TailContinuation {
 	}
 
 	/** A nested {@link ListBlock} or {@link Dlist} - a deeper marker line that also matches the
@@ -117,6 +117,13 @@ public sealed interface Block {
 	}
 
 	record TailWrapped(String text) implements Tail {
+	}
+
+	/**
+	 * Continuation paragraph attached by a lone {@code +} line after the item (R-LC-6/UC-LC-8):
+	 * the non-blank lines following the marker form one paragraph inside the item.
+	 */
+	record TailContinuation(List<String> lines) implements Tail {
 	}
 
 	/** Description list ({@code term:: definition}). */

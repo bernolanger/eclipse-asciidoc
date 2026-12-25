@@ -55,6 +55,8 @@ public class FixtureDiffTest {
 				"include",
 				"comment-thematic-break",
 				"inline",
+				// R-LC-6 (Inc 5, documented baseline change per D5): a standalone "+" now
+				// renders as literal text "<p>+</p>" instead of being silently skipped.
 				"plus-standalone",
 				// R-LC-8: indented "[attr]"-type lines used to hang the parser (starts match RAW,
 				// breaksParagraph STRIPPED); they must degrade to plain paragraph text.
@@ -67,7 +69,10 @@ public class FixtureDiffTest {
 				"quotes",
 				"replacements",
 				"links",
-				"escaped-macro");
+				"escaped-macro",
+				// Inc 5 (R-LC-5/UC-LC-7, R-LC-6/UC-LC-8): footnotes and list continuation.
+				"footnotes",
+				"list-continuation");
 	}
 
 	@TempDir

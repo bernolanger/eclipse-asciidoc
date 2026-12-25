@@ -57,10 +57,10 @@ public final class SharedParser {
 
 	private static final List<Rule> RULES = List.of(
 			new Rule(BlockKind.BLANK, line -> line.strip().isEmpty(), line -> false),
-			new Rule(BlockKind.PAGE_BREAK, line -> {
-				String s = line.strip();
-				return s.equals("<<<") || s.equals("+");
-			}, line -> {
+			// R-LC-6: only "<<<" is a page break. A lone "+" still BREAKS a paragraph (so it
+			// becomes its own literal "<p>+</p>"), but inside a list it is handled as a
+			// continuation marker by parseLists before this rule ever sees it.
+			new Rule(BlockKind.PAGE_BREAK, line -> line.strip().equals("<<<"), line -> {
 				String s = line.strip();
 				return s.equals("<<<") || s.equals("+");
 			}),
@@ -373,6 +373,25 @@ public final class SharedParser {
 			while (i < lines.size()) {
 				int startI = i;
 				String l = lines.get(i).strip();
+				if (l.equals("+") && current != null) {
+					// R-LC-6/UC-LC-8: a lone "+" after the item continues it - the following
+					// paragraph lines attach to the open item instead of ending the list.
+					i++;
+					List<String> cont = new ArrayList<>();
+					while (i < lines.size()) {
+						String cl = lines.get(i).strip();
+						if (cl.isEmpty() || cl.equals("+") || breaksParagraph(cl)
+								|| BLOCK_TITLE.matcher(cl).matches() || isListItemLine(cl)) {
+							break;
+						}
+						cont.add(cl);
+						i++;
+					}
+					if (!cont.isEmpty()) {
+						current.tails().add(new Block.TailContinuation(cont));
+					}
+					continue;
+				}
 				if (l.isEmpty() || breaksParagraph(l) || BLOCK_TITLE.matcher(l).matches())
 					break;
 				Matcher lm = LIST_ITEM.matcher(l);
@@ -436,6 +455,10 @@ public final class SharedParser {
 			}
 		}
 		return false;
+	}
+
+	private static boolean isListItemLine(String strippedLine) {
+		return LIST_ITEM.matcher(strippedLine).matches() || DLIST_ITEM.matcher(strippedLine).matches();
 	}
 
 	private static boolean isBlockTitle(String line) {

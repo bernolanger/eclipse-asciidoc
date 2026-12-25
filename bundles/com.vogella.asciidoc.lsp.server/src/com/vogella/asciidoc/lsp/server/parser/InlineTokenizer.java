@@ -95,6 +95,10 @@ public final class InlineTokenizer {
 			new MacroRule(InlineNode.MacroKind.KBD, Pattern.compile("kbd:\\[(.+?)\\]"), 1, -1),
 			new MacroRule(InlineNode.MacroKind.BTN, Pattern.compile("btn:\\[(.+?)\\]"), 1, -1),
 			new MacroRule(InlineNode.MacroKind.MENU, Pattern.compile("menu:(.+?)\\[(.+?)\\]"), 1, 2),
+			// R-LC-5: the id group may be empty (anonymous footnote); an empty target slice
+			// is handled by applyMacro, an empty label means the reference form footnote:id[].
+			new MacroRule(InlineNode.MacroKind.FOOTNOTE, Pattern.compile("footnote:([A-Za-z0-9_-]*)\\[(.*?)\\]"), 1,
+					2),
 			new MacroRule(InlineNode.MacroKind.LINK, Pattern.compile("link::?([^\\[]+)\\[(.*?)\\]"), 1, 2),
 			new MacroRule(InlineNode.MacroKind.XREF, Pattern.compile("xref::?([^\\[]+)\\[(.*?)\\]"), 1, 2),
 			new MacroRule(InlineNode.MacroKind.IMAGE, Pattern.compile("image::?([^\\[]+)\\[(.*?)\\]"), 1, 2),
@@ -601,7 +605,8 @@ public final class InlineTokenizer {
 		}
 		int ts = m.start(rule.targetGroup());
 		int te = m.end(rule.targetGroup());
-		List<InlineNode> target = Working.sliceOf(w.nodes, 0, ts, te);
+		// An empty target group (anonymous footnote) is a valid empty slice, not a failure.
+		List<InlineNode> target = ts == te ? List.of() : Working.sliceOf(w.nodes, 0, ts, te);
 		if (target == null) {
 			return false; // target not representable: leave the text as it is
 		}
@@ -616,7 +621,9 @@ public final class InlineTokenizer {
 		}
 		int srcStart = -1;
 		int srcEnd = -1;
-		if (Working.sourceBacked(target)) {
+		// Footnotes are not LSP macros (no document-link semantics), and an empty target
+		// group has no span to report.
+		if (rule.kind() != InlineNode.MacroKind.FOOTNOTE && ts < te && Working.sourceBacked(target)) {
 			srcStart = w.charSrc[ts];
 			srcEnd = w.charSrc[te - 1] + 1;
 		}

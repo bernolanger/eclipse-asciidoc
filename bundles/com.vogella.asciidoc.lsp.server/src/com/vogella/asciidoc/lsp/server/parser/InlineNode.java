@@ -12,7 +12,7 @@ import java.util.List;
 public sealed interface InlineNode {
 
 	enum MacroKind {
-		URL, LINK, XREF, ANCHOR, IMAGE, INCLUDE, KBD, BTN, MENU
+		URL, LINK, XREF, ANCHOR, IMAGE, INCLUDE, KBD, BTN, MENU, FOOTNOTE
 	}
 
 	/** Source text between constructs; {@code text} is the RAW (unescaped) source. */
