@@ -1,20 +1,25 @@
 = Session-Stand (Jon/PO)
 
-Stand: 2026-12-25 · Branch `feature/syntax-coverage` (von main).
+Stand: 2026-12-25 · Branch `feature/syntax-coverage` (von main, Commits e8ced47 + 80add7e: Docs).
 
 == Stand
 
-* SOLL für Syntax-Coverage abgenommen: `docs/syntax-coverage.md` (R-LC-1…8, UC-LC-1…10, ❌), Architektur in `docs/syntax-coverage-architecture.md` (SharedParser/BlockTree, 6 Inkremente). open-points.md leer.
-* User-Entscheidungen 2026-12-25: ifdef/Callouts/Regionen/Include-Filter raus (erweiterbar bleiben) · Footnotes in Headings = Plain-Text, vertagt · `parser-refactoring-plan.md` (root, untracked) ignorieren, nicht referenzieren, nicht veröffentlichen — Docs verlinken sie nicht mehr.
-* Build: `JAVA_HOME=/home/bul/prg/java-25` (Default Java 21 scheitert: "Unknown OSGi execution environment: JavaSE-25"). `PLAN.md` gehört dem Maintainer — nie ändern. Commit-Trailer `Assisted-by: Peon AI`.
+* SOLL abgenommen & committet: `docs/syntax-coverage.md` (R-LC-1…8, UC-LC-1…10, ❌), `docs/syntax-coverage-architecture.md` (SharedParser/BlockTree, Substitutions-Pipeline, 3-Schichten-Teststrategie, Coverage-Matrix, Inkremente 1–6), `docs/open-points.md` leer, `docs/index.md` angelegt.
+* **Plan liegt in `peon-plan/active-plan.md` (Plan-Agent) — von mir NOCH NICHT abgenommen.** Inkrement 1 detailhaft: Fixture-Paare `fixtures/<name>.adoc` + `.expected.html` als Charakterisierungs-Baseline des aktuellen Renderers (inkl. dokumentiertem Skip von standalone "+"), `FixtureDiffTest` mit expliziter Fixture-Liste + `@ParameterizedTest` (kein Classpath-Scanning, Tycho/OSGi), `FuzzRobustnessTest` deterministischer Seed + Mutationen + `@Timeout`, Marker R-LC-8 / UC-LC-10-Teil, null Verhaltensänderung, nur Test-Bundle. Inkremente 2–6 als Knappschaft.
+* Plan-Agent-Fragen, meine Entscheidungen: **Q2 Coverage-Matrix** → ich (Jon) pflege sie; kein Agent schreibt Docs; Dev meldet nur Deltas im Build-Report. **Q1 Fixture-Layout** → Inc 1 flach `fixtures/`, `fixtures/tck/` für Inc 6 reserviert; Dev darf entscheiden.
+* User "ok" (13:31) = weitermachen.
 
 == Nächste Schritte
 
-1. Plan (Plan-Agent) für Inkrement 1: Fixture-Infrastruktur + Listen/Tabellen-PoC; Abnahme gegen Docs.
-2. Dann Build je Inkrement, Review nach Fertigstellung.
+1. `planRead` → Plan abnehmen (gegen Docs prüfen: Fixture-Baseline darf das "+"-Skip nur charakterisieren, nicht festzuschreiben wie ein Soll), Q1/Q2-Antworten einarbeiten.
+2. Inkrement 1 per `buildWithDev` freigeben (nur Inc 1!), dann grünen Build verifizieren (JAVA_HOME!).
+3. So weiter bis Inc 6; Review (`reviewPlanAgent`) erst nach Fertigstellung des Slices, dann ❌→✅-Flip + `planImplemented`.
 
 == Fallstricke
 
-* Zwei Parser-Welten existieren parallel (`AsciidocHtmlRenderer` Regex-Kette mit Sentinel-Zeichen, `AsciidocDocumentModel` eigene Patterns) — jede Syntax bisher zweimal gepflegt; das ist der Kern dessen, was Inkrement 2–4 zusammenführt.
-* `+` als Page-Break-Skip im Renderer ist Spec-Falsch (nur List Continuation) — bewusster Verhaltenswechsel in R-LC-6.
-* TCK (`asciidoc-tck`, Eclipse) ist Alpha: keine Tests für Quotes/Passthroughs/Macros — für neue Syntax nur Oracle-Goldens.
+- Build: `JAVA_HOME=/home/bul/prg/java-25` zwingend (Default Java 21 → "Unknown OSGi execution environment: JavaSE-25"). Tycho-Builds sind langsam.
+- Nie anfassen/committen: `PLAN.md` (Maintainer), `parser-refactoring-plan.md` + `test.adoc` (untracked, User: ignorieren, nicht referenzieren, nicht veröffentlichen — Docs verlinken sie nicht mehr).
+- Git: Backup-Push NUR Remote `fork` (GitHub bernolanger), nie `origin` (Upstream vogellacompany), nie main. Commit-Trailer `Assisted-by: Peon AI`.
+- Zwei Parser-Welten driften (`AsciidocHtmlRenderer` ~887 Z. Regex+Sentinels, `AsciidocDocumentModel` eigene Patterns) — Kern von Inc 2–4.
+- TCK `asciidoc-tck` (Eclipse) ist Alpha: keine Tests für Quotes/Passthroughs/Macros; ASG-Schema `eclipse/asciidoc-lang` `asg/schema.json`; Harness Node ≥25.8 (nur optional CI). Oracle-Goldens: Dev-Zeit-Skript (Asciidoctor.js/Ruby), committet, JUnit diff't offline. Korpus: asciidoctor-doctest (MIT) + Bug-Fixtures.
+- Zero neue Runtime-/Testlaufzeit-Dependencies (Require-Bundle: lsp4j, lsp4j.jsonrpc, plantuml.mit).
