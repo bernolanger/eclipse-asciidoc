@@ -9,11 +9,11 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import com.vogella.asciidoc.lsp.server.parser.Block;
 import com.vogella.asciidoc.lsp.server.parser.BlockTree;
+import com.vogella.asciidoc.lsp.server.parser.InlineNode;
+import com.vogella.asciidoc.lsp.server.parser.InlineTokenizer;
 import com.vogella.asciidoc.lsp.server.parser.SharedParser;
 
 public class AsciidocDocumentModel {
@@ -98,8 +98,6 @@ public class AsciidocDocumentModel {
 	private final List<Macro> macros = new ArrayList<>();
 	private final List<BlockRange> blocks = new ArrayList<>();
 
-	private static final Pattern MACRO_PATTERN = Pattern.compile("(include|image|link|xref):[:]?([^\\s\\[\\]]+)\\[([^\\]]*)\\]|<<([^>,]+)(?:,([^>]*))?>>|(?<!link:)(https?://[^\\s\\[\\]]+)");
-
 	public AsciidocDocumentModel(String text) {
 		this.text = text;
 		try (Reader r = new StringReader(text); BufferedReader reader = new BufferedReader(r)) {
@@ -160,18 +158,34 @@ public class AsciidocDocumentModel {
 		for (int n = 0; n < lines.size(); n++) {
 			if (opaque[n])
 				continue;
-			String lineText = lines.get(n).text;
-			Matcher macro = MACRO_PATTERN.matcher(lineText);
-			while (macro.find()) {
-				if (macro.group(1) != null) {
-					macros.add(new Macro(macro.group(1), macro.group(2), macro.group(3), n, macro.start(2),
-							macro.end(2)));
-				} else if (macro.group(4) != null) {
-					macros.add(
-							new Macro("xref", macro.group(4), macro.group(5) != null ? macro.group(5) : "", n,
-									macro.start(4), macro.end(4)));
-				} else if (macro.group(6) != null) {
-					macros.add(new Macro("link", macro.group(6), "", n, macro.start(6), macro.end(6)));
+			collectMacros(InlineTokenizer.tokenize(lines.get(n).text, attributes), n);
+		}
+	}
+
+	/**
+	 * Macro discovery runs the same inline tokenizer as the renderer, so what the LSP
+	 * sees and what the preview shows stay in sync (UC-LC-9: backslash-escaped macro
+	 * invocations are literals and never collected). Macros whose target is synthetic
+	 * (an inserted attribute value) carry no source span and stay invisible, as before.
+	 */
+	private void collectMacros(List<InlineNode> nodes, int line) {
+		for (InlineNode node : nodes) {
+			if (node instanceof InlineNode.Markup markup) {
+				collectMacros(markup.children(), line);
+			} else if (node instanceof InlineNode.Macro macro) {
+				if (macro.srcStart() < 0) {
+					continue;
+				}
+				String target = InlineTokenizer.plainText(macro.target());
+				String label = InlineTokenizer.plainText(macro.label());
+				switch (macro.kind()) {
+				case URL -> macros.add(new Macro("link", target, "", line, macro.srcStart(), macro.srcEnd()));
+				case LINK -> macros.add(new Macro("link", target, label, line, macro.srcStart(), macro.srcEnd()));
+				case XREF, ANCHOR -> macros.add(new Macro("xref", target, label, line, macro.srcStart(), macro.srcEnd()));
+				case IMAGE -> macros.add(new Macro("image", target, label, line, macro.srcStart(), macro.srcEnd()));
+				case INCLUDE -> macros.add(new Macro("include", target, label, line, macro.srcStart(), macro.srcEnd()));
+				case KBD, BTN, MENU -> {
+				}
 				}
 			}
 		}

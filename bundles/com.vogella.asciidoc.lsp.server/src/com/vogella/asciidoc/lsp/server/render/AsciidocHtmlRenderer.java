@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 
 import com.vogella.asciidoc.lsp.server.parser.Block;
 import com.vogella.asciidoc.lsp.server.parser.BlockTree;
+import com.vogella.asciidoc.lsp.server.parser.InlineNode;
 import com.vogella.asciidoc.lsp.server.parser.InlineTokenizer;
 import com.vogella.asciidoc.lsp.server.parser.SharedParser;
 
@@ -327,14 +328,14 @@ public class AsciidocHtmlRenderer {
 			if (bl.isEmpty()) {
 				continue;
 			}
-			String[] parts = bl.split("\\|", -1);
+			String[] parts = bl.split("(?<!\\\\)\\|", -1);
 			// text before the first separator continues the previous cell
 			if (!parts[0].isBlank() && !cells.isEmpty()) {
 				int last = cells.size() - 1;
-				cells.set(last, cells.get(last) + " " + parts[0].strip());
+				cells.set(last, cells.get(last) + " " + parts[0].strip().replace("\\|", "|"));
 			}
 			for (int j = 1; j < parts.length; j++) {
-				cells.add(parts[j].strip());
+				cells.add(parts[j].strip().replace("\\|", "|"));
 			}
 			if (firstLineCells < 0) {
 				firstLineCells = parts.length - 1;
@@ -407,117 +408,100 @@ public class AsciidocHtmlRenderer {
 	String inline(String raw) {
 		if (raw == null)
 			return "";
-		InlineTokenizer.Tokenized tk = InlineTokenizer.tokenize(raw);
-		return tk.restore(applyInline(substituteAttributes(tk.text())));
+		return serializeNodes(InlineTokenizer.tokenize(raw, attributes));
 	}
 
-	private String applyInline(String s) {
-		// First extract +literal+ and escape everything else
-		List<String> literals = new ArrayList<>();
-		Matcher lm = Pattern.compile("\\+(.*?)\\+").matcher(s);
-		StringBuilder sb1 = new StringBuilder();
-		while (lm.find()) {
-			literals.add(escape(lm.group(1)));
-			lm.appendReplacement(sb1, "\u0000");
+	private String serializeNodes(List<InlineNode> nodes) {
+		StringBuilder sb = new StringBuilder();
+		for (InlineNode node : nodes) {
+			if (node instanceof InlineNode.Raw rawNode) {
+				sb.append(escape(rawNode.text()));
+			} else if (node instanceof InlineNode.Literal literal) {
+				sb.append(InlineTokenizer.escapeCharacterData(literal.text()));
+			} else if (node instanceof InlineNode.Markup markup) {
+				sb.append('<').append(markup.tag()).append('>');
+				sb.append(serializeNodes(markup.children()));
+				sb.append("</").append(markup.tag()).append('>');
+			} else if (node instanceof InlineNode.Passthrough passthrough) {
+				sb.append(renderPassthrough(passthrough));
+			} else if (node instanceof InlineNode.Macro macro) {
+				sb.append(renderMacro(macro));
+			}
 		}
-		lm.appendTail(sb1);
+		return sb.toString();
+	}
 
-		s = escape(sb1.toString());
-
-		s = s.replaceAll("\\*\\*(.+?)\\*\\*", "<strong>$1</strong>");
-		s = s.replaceAll("(?<![\\w*])\\*(\\S(?:.*?\\S)?)\\*(?![\\w*])", "<strong>$1</strong>");
-		s = s.replaceAll("__(.+?)__", "<em>$1</em>");
-		s = s.replaceAll("(?<![\\w_])_(\\S(?:.*?\\S)?)_(?![\\w_])", "<em>$1</em>");
-		s = s.replaceAll("`(.+?)`", "<code>$1</code>");
-
-		s = s.replaceAll("#(.+?)#", "<mark>$1</mark>");
-		s = s.replaceAll("\\^(.+?)\\^", "<sup>$1</sup>");
-		s = s.replaceAll("~(.+?)~", "<sub>$1</sub>");
-
-		s = s.replaceAll("kbd:\\[(.+?)\\]", "<kbd>$1</kbd>");
-		s = s.replaceAll("btn:\\[(.+?)\\]", "<b class=\"button\">$1</b>");
-		s = s.replaceAll("menu:(.+?)\\[(.+?)\\]", "<span class=\"menu\">$1&gt;$2</span>");
-
-		// Links
-		s = s.replaceAll("https?://(?:[\\w\\./\\-?=#]|&amp;)+(?:\\[(.*?)\\])?", "\u0001$0\u0002");
-		s = s.replaceAll("link:([^\\[]+)\\[(.*?)\\]", "\u0003$1\u0004$2\u0005");
-		s = s.replaceAll("xref:([^\\[]+)\\[(.*?)\\]", "\u0006$1\u0004$2\u0005");
-		s = s.replaceAll("&lt;&lt;([^,&]+)(?:,(.*?))?&gt;&gt;", "\u0006$1\u0004$2\u0005");
-
-		// Image inline
-		s = s.replaceAll("image:([^\\[]+)\\[(.*?)\\]", "\u0007$1\u0004$2\u0005");
-
-		// Restore links
-		Matcher urlM = Pattern.compile("\\u0001(https?://(?:[\\w\\./\\-?=#]|&amp;)+)(?:\\[(.*?)\\])?\\u0002").matcher(s);
-		StringBuilder b = new StringBuilder();
-		while (urlM.find()) {
-			String url = urlM.group(1);
-			String txt = urlM.group(2) != null && !urlM.group(2).isEmpty() ? urlM.group(2) : url;
-			urlM.appendReplacement(b, Matcher.quoteReplacement("<a href=\"" + url + "\">" + txt + "</a>"));
+	private String renderPassthrough(InlineNode.Passthrough passthrough) {
+		String out = passthrough.content();
+		if (passthrough.subs().isEmpty()) {
+			return passthrough.level() == InlineTokenizer.Level.CHARACTER_DATA
+					? InlineTokenizer.escapeCharacterData(out)
+					: out;
 		}
-		urlM.appendTail(b);
-		s = b.toString();
+		for (char sub : "cqarm".toCharArray()) {
+			if (passthrough.subs().indexOf(sub) < 0) {
+				continue;
+			}
+			switch (sub) {
+			case 'c' -> out = InlineTokenizer.escapeCharacterData(out);
+			case 'q' -> out = InlineTokenizer.applyQuotes(out);
+			case 'a' -> out = InlineTokenizer.applyAttributeRefs(out, attributes);
+			case 'r' -> out = InlineTokenizer.applyReplacements(out);
+			case 'm' -> out = serializeNodes(InlineTokenizer.tokenizeMacros(out));
+			default -> {
+			}
+			}
+		}
+		return out;
+	}
 
-		Matcher linkM = Pattern.compile("\\u0003(.*?)\\u0004(.*?)\\u0005").matcher(s);
-		b = new StringBuilder();
-		while (linkM.find()) {
-			String target = linkM.group(1);
-			String txt = linkM.group(2);
-			if (txt.isEmpty())
-				txt = target;
+	private String renderMacro(InlineNode.Macro macro) {
+		String target = serializeNodes(macro.target());
+		String label = serializeNodes(macro.label());
+		switch (macro.kind()) {
+		case KBD:
+			return "<kbd>" + target + "</kbd>";
+		case BTN:
+			return "<b class=\"button\">" + target + "</b>";
+		case MENU:
+			return "<span class=\"menu\">" + target + "&gt;" + label + "</span>";
+		case INCLUDE:
+			return macro.matched();
+		case URL:
+			return "<a href=\"" + target + "\">" + (label.isEmpty() ? target : label) + "</a>";
+		case LINK: {
 			String href = target;
 			if (!target.startsWith("http://") && !target.startsWith("https://")) {
 				Path p = options.baseDir() != null ? options.baseDir().resolve(target).normalize() : Path.of(target);
 				href = p.toUri().toString();
 			}
-			linkM.appendReplacement(b, Matcher.quoteReplacement("<a href=\"" + href + "\">" + txt + "</a>"));
+			return "<a href=\"" + href + "\">" + (label.isEmpty() ? target : label) + "</a>";
 		}
-		linkM.appendTail(b);
-		s = b.toString();
-
-		Matcher xrefM = Pattern.compile("\\u0006(.*?)\\u0004(.*?)\\u0005").matcher(s);
-		b = new StringBuilder();
-		while (xrefM.find()) {
-			String target = xrefM.group(1);
-			String txt = xrefM.group(2);
-			if (txt == null || txt.isEmpty() || txt.equals("null"))
-				txt = target;
-			String href;
-			if (!target.contains(".adoc")) {
-				href = "#" + target;
-			} else {
-				String[] parts = target.split("#", 2);
-				Path p = options.baseDir() != null ? options.baseDir().resolve(parts[0]).normalize() : Path.of(parts[0]);
-				href = p.toUri().toString() + (parts.length > 1 ? "#" + parts[1] : "");
-			}
-			xrefM.appendReplacement(b, Matcher.quoteReplacement("<a href=\"" + href + "\">" + txt + "</a>"));
-		}
-		xrefM.appendTail(b);
-		s = b.toString();
-
-		Matcher imgM = Pattern.compile("\\u0007(.*?)\\u0004(.*?)\\u0005").matcher(s);
-		b = new StringBuilder();
-		while (imgM.find()) {
-			String target = imgM.group(1);
-			String alt = imgM.group(2);
+		case XREF, ANCHOR:
+			return renderXref(target, label);
+		case IMAGE: {
 			String imgSrc = resolveImage(target);
-			String imgTag;
 			if (imgSrc == null) {
-				imgTag = "<span class=\"missing\">image not found: " + escape(target) + "</span>";
-			} else {
-				imgTag = "<img src=\"" + imgSrc + "\" alt=\"" + escape(alt) + "\">";
+				return "<span class=\"missing\">image not found: " + escape(target) + "</span>";
 			}
-			imgM.appendReplacement(b, Matcher.quoteReplacement(imgTag));
+			return "<img src=\"" + imgSrc + "\" alt=\"" + escape(label) + "\">";
 		}
-		imgM.appendTail(b);
-		s = b.toString();
-
-		// Restore literals
-		for (String lit : literals) {
-			s = s.replaceFirst("\u0000", Matcher.quoteReplacement(lit));
+		default:
+			return macro.matched();
 		}
+	}
 
-		return s;
+	private String renderXref(String target, String label) {
+		String txt = label.isEmpty() ? target : label;
+		String href;
+		if (!target.contains(".adoc")) {
+			href = "#" + target;
+		} else {
+			String[] parts = target.split("#", 2);
+			Path p = options.baseDir() != null ? options.baseDir().resolve(parts[0]).normalize() : Path.of(parts[0]);
+			href = p.toUri().toString() + (parts.length > 1 ? "#" + parts[1] : "");
+		}
+		return "<a href=\"" + href + "\">" + txt + "</a>";
 	}
 
 	private String resolveImage(String target) {
@@ -575,31 +559,8 @@ public class AsciidocHtmlRenderer {
 		return null;
 	}
 
-	private String substituteAttributes(String s) {
-		Matcher m = Pattern.compile("\\{([A-Za-z0-9_][A-Za-z0-9_-]*)\\}").matcher(s);
-		StringBuilder sb = new StringBuilder();
-		while (m.find()) {
-			String name = m.group(1);
-			String value = attributes.get(name);
-			m.appendReplacement(sb, Matcher.quoteReplacement(value != null ? value : m.group(0)));
-		}
-		m.appendTail(sb);
-		return sb.toString();
-	}
-
 	static String escape(String s) {
-		StringBuilder sb = new StringBuilder(s.length());
-		for (int i = 0; i < s.length(); i++) {
-			char c = s.charAt(i);
-			switch (c) {
-			case '&' -> sb.append("&amp;");
-			case '<' -> sb.append("&lt;");
-			case '>' -> sb.append("&gt;");
-			case '"' -> sb.append("&quot;");
-			default -> sb.append(c);
-			}
-		}
-		return sb.toString();
+		return InlineTokenizer.escape(s);
 	}
 
 	public static String errorPage(String message) {

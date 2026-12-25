@@ -1,0 +1,5 @@
+\link:missing.adoc[no link] stays literal.
+
+\xref:intro[Intro] is literal too.
+
+xref:intro[real] still works.

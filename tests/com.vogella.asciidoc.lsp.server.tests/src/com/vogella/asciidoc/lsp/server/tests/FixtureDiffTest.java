@@ -34,10 +34,10 @@ import com.vogella.asciidoc.lsp.server.render.RenderOptions;
  * Convention: fixtures may include::include-part.adoc[]; the harness writes that file into the
  * temp baseDir before rendering, so includes resolve the same way in every test run.
  *
- * Deliberately NOT in the baseline corpus: the {@code link:} macro. "link:https://..." is
- * mangled by the current bare-URL pass and "link:&lt;file&gt;[...]" would embed the
- * machine-specific temp baseDir URI (non-deterministic expected output). Characterized in
- * increment 4 when the InlineTokenizer replaces the regex chain.
+ * Deterministic link forms are characterized in the links fixture (bare https URL,
+ * xref:, &lt;&lt;anchor&gt;&gt;, missing inline image). File-URI forms (link:&lt;file&gt;[...])
+ * still embed the machine-specific temp baseDir URI and are covered by @TempDir unit
+ * tests instead (InlineSyntaxTest).
  */
 public class FixtureDiffTest {
 
@@ -61,7 +61,13 @@ public class FixtureDiffTest {
 				"indented-attr-block",
 				// Inc 4a (R-LC-1/R-LC-2, UC-LC-1..4): backslash escapes and inline passthroughs.
 				"escaping",
-				"passthroughs");
+				"passthroughs",
+				// Inc 4b (R-LC-3/R-LC-4, UC-LC-5/6/9): quote nesting, character replacements,
+				// deterministic link/xref/anchor/inline-image rendering, escaped macro literals.
+				"quotes",
+				"replacements",
+				"links",
+				"escaped-macro");
 	}
 
 	@TempDir

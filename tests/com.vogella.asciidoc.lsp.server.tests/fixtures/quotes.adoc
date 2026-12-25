@@ -1,0 +1,5 @@
+*bold with _italic_* and `code`
+
+__double__ vs _single_
+
+snake_case_word stays plain
