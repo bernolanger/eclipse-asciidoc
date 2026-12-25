@@ -46,9 +46,13 @@ public final class InlineTokenizer {
 
 	private static final List<QuoteRule> QUOTE_RULES = List.of(
 			new QuoteRule(Pattern.compile("\\*\\*(.+?)\\*\\*"), "strong", "**"),
-			new QuoteRule(Pattern.compile("(?<![\\w*])\\*(\\S(?:.*?\\S)?)\\*(?![\\w*])"), "strong", "*"),
+			// UNICODE_CHARACTER_CLASS: the constrained rules must treat é etc. as word
+			// characters (AsciiDoc/TCK word boundary), like the old-chain \w but Unicode-aware.
+			new QuoteRule(Pattern.compile("(?<![\\w*])\\*(\\S(?:.*?\\S)?)\\*(?![\\w*])",
+					Pattern.UNICODE_CHARACTER_CLASS), "strong", "*"),
 			new QuoteRule(Pattern.compile("__(.+?)__"), "em", "__"),
-			new QuoteRule(Pattern.compile("(?<![\\w_])_(\\S(?:.*?\\S)?)_(?![\\w_])"), "em", "_"),
+			new QuoteRule(Pattern.compile("(?<![\\w_])_(\\S(?:.*?\\S)?)_(?![\\w_])",
+					Pattern.UNICODE_CHARACTER_CLASS), "em", "_"),
 			new QuoteRule(Pattern.compile("`(.+?)`"), "code", "`"),
 			new QuoteRule(Pattern.compile("#(.+?)#"), "mark", "#"),
 			new QuoteRule(Pattern.compile("\\^(.+?)\\^"), "sup", "^"),

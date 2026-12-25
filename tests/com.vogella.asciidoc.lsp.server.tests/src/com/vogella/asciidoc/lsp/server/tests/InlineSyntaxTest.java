@@ -77,6 +77,19 @@ public class InlineSyntaxTest {
 		assertFalse(out.contains("<em>"), out);
 	}
 
+	// TCK strong/no-markup port: é is a word character, constrained quotes
+	// adjacent to it must stay plain text (UNICODE_CHARACTER_CLASS on the
+	// constrained rules).
+	@Test
+	void testUnicodeWordBoundaryBlocksConstrainedQuotes() throws IOException {
+		String star = render("café*strong* and *bold*était");
+		assertTrue(star.contains("café*strong* and *bold*était"), star);
+		assertFalse(star.contains("<strong>"), star);
+		String under = render("café_case_word");
+		assertTrue(under.contains("café_case_word"), under);
+		assertFalse(under.contains("<em>"), under);
+	}
+
 	@Test
 	void testUnclosedQuoteStaysLiteral() throws IOException {
 		String out = render("*strong");
