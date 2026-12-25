@@ -5,3 +5,4 @@ target/
 .DS_Store
 .polyglot.*
 .tycho-consumer-pom.xml
+scripts/oracle/node_modules/

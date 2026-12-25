@@ -26,6 +26,9 @@ import com.vogella.asciidoc.lsp.server.render.RenderOptions;
 /**
  * UC-LC-9: a backslash-escaped macro invocation renders as literal text and is
  * invisible to the LSP document-link feature.
+ * <p>
+ * R-LC-7: the escaped-macro recognition is shared syntax knowledge - identical in
+ * the LSP features and the preview (same InlineTokenizer).
  */
 public class EscapedMacroVisibilityTest {
 
