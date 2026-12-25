@@ -254,6 +254,13 @@ public final class SharedParser {
 					para.add(lines.get(i));
 					i++;
 				}
+				if (para.isEmpty()) {
+					// Fail-safe (R-LC-8): a line that breaks a paragraph but starts no block of
+					// its own (e.g. an indented "[attr]" line - ATTR_BLOCK starts match RAW,
+					// breaksParagraph STRIPPED) must still make progress: render it as plain text.
+					para.add(lines.get(i));
+					i++;
+				}
 				blocks.add(new Block.Paragraph(pendingTitle, para));
 				pendingId = null;
 				pendingTitle = null;

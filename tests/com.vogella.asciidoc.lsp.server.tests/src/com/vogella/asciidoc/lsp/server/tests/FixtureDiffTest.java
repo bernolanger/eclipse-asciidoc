@@ -1,6 +1,7 @@
 package com.vogella.asciidoc.lsp.server.tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
@@ -8,6 +9,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -53,7 +55,10 @@ public class FixtureDiffTest {
 				"include",
 				"comment-thematic-break",
 				"inline",
-				"plus-standalone");
+				"plus-standalone",
+				// R-LC-8: indented "[attr]"-type lines used to hang the parser (starts match RAW,
+				// breaksParagraph STRIPPED); they must degrade to plain paragraph text.
+				"indented-attr-block");
 	}
 
 	@TempDir
@@ -67,7 +72,10 @@ public class FixtureDiffTest {
 			Files.writeString(tempDir.resolve("include-part.adoc"), "Included **content**.\n",
 					StandardCharsets.UTF_8);
 
-			String actual = new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir));
+			// R-LC-8: render must always terminate - a hanging parser fails the test
+			// with a clear message instead of hanging the build (e.g. indented "[attr]").
+			String actual = assertTimeoutPreemptively(Duration.ofSeconds(30),
+					() -> new AsciidocHtmlRenderer().render(input, RenderOptions.simple(tempDir)));
 
 			assertEquals(expected, actual, "fixture " + name + " differs from baseline");
 		}));

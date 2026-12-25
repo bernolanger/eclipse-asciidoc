@@ -1,0 +1,10 @@
+Paragraph before.
+
+   [foo]
+
+Paragraph after.
+
+  [[indented-anchor]]
+Still a plain paragraph - indented anchors and id lines are not block constructs.
+
+End.
