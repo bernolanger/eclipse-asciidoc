@@ -21,6 +21,10 @@ import com.vogella.asciidoc.lsp.server.render.RenderOptions;
  * starts, and the parser turns the text into an immutable {@link BlockTree}. Blocks carry raw
  * text - substitution, escaping and inline formatting happen while the renderer walks the
  * tree, so attribute entries keep affecting exactly the blocks that follow them, as before.
+ *
+ * <p>{@link #parse(String, RenderOptions)} resolves includes against open documents and the
+ * file system; {@link #parseUnresolved(String)} never touches the file system and is meant for
+ * consumers that re-parse on every keystroke (the document model).
  */
 public final class SharedParser {
 
@@ -93,16 +97,28 @@ public final class SharedParser {
 			}, line -> false));
 
 	private final RenderOptions options;
+	private final boolean resolveIncludes;
 
-	private SharedParser(RenderOptions options) {
+	private SharedParser(RenderOptions options, boolean resolveIncludes) {
 		this.options = options;
+		this.resolveIncludes = resolveIncludes;
 	}
 
 	public static BlockTree parse(String text, RenderOptions options) {
-		return new SharedParser(options).parseBody(splitLines(text), false, 0, new HashSet<>());
+		return new SharedParser(options, true).parseBody(splitLines(text), false, 0, new HashSet<>(), 0);
 	}
 
-	private BlockTree parseBody(List<String> lines, boolean nested, int includeDepth, Set<Path> includedPaths) {
+	/**
+	 * Parses without resolving includes - no open-document or file-system access at all.
+	 * Include blocks carry {@link Block.IncludeError#NOT_FOUND} with a null tree; consumers
+	 * must not descend into them. The document model uses this on every keystroke.
+	 */
+	public static BlockTree parseUnresolved(String text) {
+		return new SharedParser(null, false).parseBody(splitLines(text), false, 0, new HashSet<>(), 0);
+	}
+
+	private BlockTree parseBody(List<String> lines, boolean nested, int includeDepth, Set<Path> includedPaths,
+			int lineBase) {
 		List<Block> blocks = new ArrayList<>();
 		String pendingId = null;
 		String pendingTitle = null;
@@ -114,33 +130,40 @@ public final class SharedParser {
 			switch (matchRule(line)) {
 			case BLANK, PAGE_BREAK, COMMENT -> i++;
 			case THEMATIC_BREAK -> {
-				blocks.add(new Block.ThematicBreak());
+				blocks.add(new Block.ThematicBreak(lineBase + i, lineBase + i));
 				i++;
 			}
 			case COMMENT_BLOCK -> {
+				int start = lineBase + i;
 				i++;
 				while (i < lines.size() && !lines.get(i).strip().startsWith("////")) {
 					i++;
 				}
 				if (i < lines.size())
 					i++;
+				blocks.add(new Block.Comment(start, lineBase + i - 1));
 			}
 			case ATTRIBUTE_ENTRY -> {
 				Matcher attr = groups(ATTRIBUTE_ENTRY, line);
 				boolean unset = !(attr.group(1).isEmpty() && attr.group(3).isEmpty());
-				blocks.add(new Block.AttributeEntry(attr.group(2), attr.group(4).strip(), unset));
+				blocks.add(new Block.AttributeEntry(attr.group(2), attr.group(4).strip(), unset, lineBase + i,
+						lineBase + i));
 				i++;
 			}
 			case TOC_MACRO -> {
-				blocks.add(new Block.TocMacro());
+				blocks.add(new Block.TocMacro(lineBase + i, lineBase + i));
 				i++;
 			}
 			case ANCHOR -> {
-				pendingId = groups(ANCHOR, line).group(1);
+				String id = groups(ANCHOR, line).group(1);
+				pendingId = id;
+				blocks.add(new Block.Anchor(id, lineBase + i, lineBase + i));
 				i++;
 			}
 			case ID_LINE -> {
-				pendingId = groups(ID_LINE, line).group(1);
+				String id = groups(ID_LINE, line).group(1);
+				pendingId = id;
+				blocks.add(new Block.Anchor(id, lineBase + i, lineBase + i));
 				i++;
 			}
 			case ATTR_BLOCK -> {
@@ -169,7 +192,7 @@ public final class SharedParser {
 				String title = heading.group(2).strip();
 				String id = pendingId != null ? pendingId : slug(title);
 				boolean section = !nested && !"discrete".equals(pendingAttrs.get("style"));
-				blocks.add(new Block.Heading(level, title, id, section));
+				blocks.add(new Block.Heading(level, title, id, section, lineBase + i, lineBase + i));
 				pendingId = null;
 				pendingTitle = null;
 				pendingAttrs.clear();
@@ -177,6 +200,8 @@ public final class SharedParser {
 			}
 			case DELIMITED -> {
 				String delim = line.strip();
+				int start = lineBase + i;
+				int contentBase = start + 1;
 				i++;
 				List<String> blockLines = new ArrayList<>();
 				while (i < lines.size() && !lines.get(i).strip().equals(delim)) {
@@ -185,24 +210,26 @@ public final class SharedParser {
 				}
 				if (i < lines.size())
 					i++;
+				int end = lineBase + i - 1;
 
 				String diagram = diagramType(pendingAttrs.get("style"));
 				if (delim.equals("|===")) {
-					blocks.add(new Block.Table(pendingTitle, pendingAttrs.getOrDefault("raw", ""), blockLines));
+					blocks.add(new Block.Table(pendingTitle, pendingAttrs.getOrDefault("raw", ""), blockLines, start,
+							end));
 				} else if (delim.matches("-{4,}")) {
 					blocks.add(new Block.Listing(pendingTitle, pendingId, diagram,
-							diagram == null ? pendingAttrs.get("lang") : null, blockLines));
+							diagram == null ? pendingAttrs.get("lang") : null, blockLines, start, end));
 				} else if (delim.matches("\\.{4,}")) {
-					blocks.add(new Block.Literal(pendingTitle, pendingId, diagram, blockLines));
+					blocks.add(new Block.Literal(pendingTitle, pendingId, diagram, blockLines, start, end));
 				} else if (delim.matches("={4,}")) {
 					blocks.add(new Block.Example(pendingTitle, pendingAttrs.getOrDefault("style", ""),
-							parseBody(blockLines, true, includeDepth, includedPaths)));
+							parseBody(blockLines, true, includeDepth, includedPaths, contentBase), start, end));
 				} else if (delim.matches("\\*{4,}")) {
 					blocks.add(new Block.Sidebar(pendingTitle,
-							parseBody(blockLines, true, includeDepth, includedPaths)));
+							parseBody(blockLines, true, includeDepth, includedPaths, contentBase), start, end));
 				} else if (delim.matches("_{4,}")) {
 					blocks.add(new Block.Quote(pendingTitle,
-							parseBody(blockLines, true, includeDepth, includedPaths)));
+							parseBody(blockLines, true, includeDepth, includedPaths, contentBase), start, end));
 				}
 				pendingId = null;
 				pendingTitle = null;
@@ -210,6 +237,7 @@ public final class SharedParser {
 			}
 			case ADMONITION_PARA -> {
 				Matcher admPara = groups(ADMONITION_PARA, line);
+				int start = lineBase + i;
 				List<String> para = new ArrayList<>();
 				para.add(admPara.group(2));
 				i++;
@@ -217,7 +245,7 @@ public final class SharedParser {
 					para.add(lines.get(i));
 					i++;
 				}
-				blocks.add(new Block.AdmonitionParagraph(admPara.group(1), para));
+				blocks.add(new Block.AdmonitionParagraph(admPara.group(1), para, start, lineBase + i - 1));
 				pendingId = null;
 				pendingTitle = null;
 				pendingAttrs.clear();
@@ -227,18 +255,20 @@ public final class SharedParser {
 				String[] parts = imgPara.group(2).split(",");
 				String alt = parts.length > 0 ? parts[0].strip() : "";
 				String width = parts.length > 1 ? parts[1].strip() : "";
-				blocks.add(new Block.Image(imgPara.group(1), alt, width, pendingTitle));
+				blocks.add(
+						new Block.Image(imgPara.group(1), alt, width, pendingTitle, lineBase + i, lineBase + i));
 				pendingId = null;
 				pendingTitle = null;
 				pendingAttrs.clear();
 				i++;
 			}
 			case INCLUDE -> {
-				blocks.add(resolveInclude(groups(INCLUDE, line).group(1), nested, includeDepth, includedPaths));
+				blocks.add(
+						resolveInclude(groups(INCLUDE, line).group(1), nested, includeDepth, includedPaths, lineBase + i));
 				i++;
 			}
 			case LIST -> {
-				ParsedList parsed = parseLists(lines, i);
+				ParsedList parsed = parseLists(lines, i, lineBase);
 				if (parsed.block() != null) {
 					blocks.add(parsed.block());
 				}
@@ -249,6 +279,7 @@ public final class SharedParser {
 			}
 			default -> {
 				// PARAGRAPH: gather consecutive non-empty, non-breaking lines
+				int start = lineBase + i;
 				List<String> para = new ArrayList<>();
 				while (i < lines.size() && !lines.get(i).strip().isEmpty() && !breaksParagraph(lines.get(i))) {
 					para.add(lines.get(i));
@@ -261,7 +292,7 @@ public final class SharedParser {
 					para.add(lines.get(i));
 					i++;
 				}
-				blocks.add(new Block.Paragraph(pendingTitle, para));
+				blocks.add(new Block.Paragraph(pendingTitle, para, start, lineBase + i - 1));
 				pendingId = null;
 				pendingTitle = null;
 				pendingAttrs.clear();
@@ -271,13 +302,18 @@ public final class SharedParser {
 		return new BlockTree(blocks);
 	}
 
-	private Block resolveInclude(String target, boolean nested, int includeDepth, Set<Path> includedPaths) {
+	private Block resolveInclude(String target, boolean nested, int includeDepth, Set<Path> includedPaths,
+			int startLine) {
+		if (!resolveIncludes) {
+			// Model mode: no filesystem access; the consumer must not descend into includes.
+			return new Block.Include(null, Block.IncludeError.NOT_FOUND, target, startLine, startLine);
+		}
 		if (includeDepth >= 10) {
-			return new Block.Include(null, Block.IncludeError.CYCLE_OR_DEPTH_LIMIT, target);
+			return new Block.Include(null, Block.IncludeError.CYCLE_OR_DEPTH_LIMIT, target, startLine, startLine);
 		}
 		Path p = options.baseDir() != null ? options.baseDir().resolve(target).normalize() : Path.of(target);
 		if (includedPaths.contains(p)) {
-			return new Block.Include(null, Block.IncludeError.CYCLE_OR_DEPTH_LIMIT, target);
+			return new Block.Include(null, Block.IncludeError.CYCLE_OR_DEPTH_LIMIT, target, startLine, startLine);
 		}
 		Optional<String> txt = options.openDocuments().apply(p);
 		String content = null;
@@ -291,11 +327,13 @@ public final class SharedParser {
 			}
 		}
 		if (content == null) {
-			return new Block.Include(null, Block.IncludeError.NOT_FOUND, target);
+			return new Block.Include(null, Block.IncludeError.NOT_FOUND, target, startLine, startLine);
 		}
 		Set<Path> newInc = new HashSet<>(includedPaths);
 		newInc.add(p);
-		return new Block.Include(parseBody(splitLines(content), nested, includeDepth + 1, newInc), null, target);
+		// The included tree's line numbers refer to the included document, never to this one.
+		return new Block.Include(parseBody(splitLines(content), nested, includeDepth + 1, newInc, 0), null, target,
+				startLine, startLine);
 	}
 
 	private record ParsedList(Block block, int next) {
@@ -304,11 +342,13 @@ public final class SharedParser {
 	/**
 	 * Port of the old parseLists: a description list is recognized first, otherwise a marker
 	 * list whose items may carry nested lists and wrapped text as tails, in source order.
+	 * Recursion stays in the same lines list, so the lineBase carries over unchanged.
 	 */
-	private ParsedList parseLists(List<String> lines, int i) {
+	private ParsedList parseLists(List<String> lines, int i, int lineBase) {
 		String first = lines.get(i).strip();
 		Matcher dm = DLIST_ITEM.matcher(first);
 		if (dm.matches()) {
+			int start = lineBase + i;
 			List<Block.DlEntry> entries = new ArrayList<>();
 			while (i < lines.size()) {
 				String l = lines.get(i).strip();
@@ -320,10 +360,11 @@ public final class SharedParser {
 				entries.add(new Block.DlEntry(dlm.group(1).strip(), dlm.group(2).strip()));
 				i++;
 			}
-			return new ParsedList(new Block.Dlist(entries), i);
+			return new ParsedList(new Block.Dlist(entries, start, lineBase + i - 1), i);
 		}
 		Matcher m = LIST_ITEM.matcher(first);
 		if (m.matches()) {
+			int start = lineBase + i;
 			String marker = m.group(1);
 			boolean isOl = marker.startsWith(".");
 			String tag = isOl ? "ol" : "ul";
@@ -350,7 +391,7 @@ public final class SharedParser {
 					i++;
 				} else if (lm.matches() && lm.group(1).startsWith(marker.substring(0, 1))
 						&& lm.group(1).length() > marker.length()) {
-					ParsedList nestedList = parseLists(lines, i);
+					ParsedList nestedList = parseLists(lines, i, lineBase);
 					if (current != null) {
 						current.tails().add(new Block.TailNested(nestedList.block()));
 					}
@@ -367,7 +408,7 @@ public final class SharedParser {
 				if (i == startI)
 					break; // fail-safe to prevent infinite loop
 			}
-			return new ParsedList(new Block.ListBlock(tag, items), i);
+			return new ParsedList(new Block.ListBlock(tag, items, start, lineBase + i - 1), i);
 		}
 		return new ParsedList(null, i + 1); // fallback
 	}

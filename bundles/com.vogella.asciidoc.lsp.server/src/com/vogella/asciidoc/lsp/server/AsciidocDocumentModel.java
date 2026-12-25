@@ -12,6 +12,10 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.vogella.asciidoc.lsp.server.parser.Block;
+import com.vogella.asciidoc.lsp.server.parser.BlockTree;
+import com.vogella.asciidoc.lsp.server.parser.SharedParser;
+
 public class AsciidocDocumentModel {
 
 	public static class DocumentLine {
@@ -94,9 +98,6 @@ public class AsciidocDocumentModel {
 	private final List<Macro> macros = new ArrayList<>();
 	private final List<BlockRange> blocks = new ArrayList<>();
 
-	private static final Pattern HEADING_PATTERN = Pattern.compile("^(={1,6})\\s+(.+?)\\s*(=+\\s*)?$");
-	private static final Pattern ATTRIBUTE_PATTERN = Pattern.compile("^:([\\w-]+):(.*)$");
-	private static final Pattern ANCHOR_PATTERN = Pattern.compile("\\[\\[([^\\]]+)\\]\\]|\\[#([^\\]]+)\\]");
 	private static final Pattern MACRO_PATTERN = Pattern.compile("(include|image|link|xref):[:]?([^\\s\\[\\]]+)\\[([^\\]]*)\\]|<<([^>,]+)(?:,([^>]*))?>>|(?<!link:)(https?://[^\\s\\[\\]]+)");
 
 	public AsciidocDocumentModel(String text) {
@@ -104,79 +105,95 @@ public class AsciidocDocumentModel {
 		try (Reader r = new StringReader(text); BufferedReader reader = new BufferedReader(r)) {
 			String lineText;
 			int lineNumber = 0;
-			BlockRange currentBlock = null;
-			
 			while ((lineText = reader.readLine()) != null) {
-				DocumentLine line = new DocumentLine(lineNumber, lineText);
-				lines.add(line);
-				
-				String delim = blockDelimiterToken(lineText);
-				if (currentBlock != null) {
-					if (delim != null && delim.equals(currentBlock.delimiter)) {
-						currentBlock.endLine = lineNumber;
-						blocks.add(currentBlock);
-						currentBlock = null;
-					}
-				} else if (delim != null) {
-					currentBlock = new BlockRange(delim, lineNumber);
-				} else {
-					Matcher m = HEADING_PATTERN.matcher(lineText);
-					if (m.matches()) {
-						int level = m.group(1).length();
-						String title = m.group(2).trim();
-						// generate auto id if previous line was not an anchor
-						String explicitId = null;
-						if (lineNumber > 0) {
-							String prev = lines.get(lineNumber - 1).text.trim();
-							Matcher a = ANCHOR_PATTERN.matcher(prev);
-							if (a.matches()) explicitId = a.group(1) != null ? a.group(1) : a.group(2);
-						}
-						headings.add(new Heading(level, title, explicitId, lineNumber));
-					}
-					
-					Matcher attr = ATTRIBUTE_PATTERN.matcher(lineText);
-					if (attr.matches()) {
-						attributes.put(attr.group(1), attr.group(2).trim());
-					}
-					
-					Matcher anchor = ANCHOR_PATTERN.matcher(lineText);
-					while (anchor.find()) {
-						String id = anchor.group(1) != null ? anchor.group(1) : anchor.group(2);
-						anchors.add(new Anchor(id, lineNumber));
-					}
-					
-					Matcher macro = MACRO_PATTERN.matcher(lineText);
-					while (macro.find()) {
-						if (macro.group(1) != null) {
-							macros.add(new Macro(macro.group(1), macro.group(2), macro.group(3), lineNumber, macro.start(2), macro.end(2)));
-						} else if (macro.group(4) != null) {
-							macros.add(new Macro("xref", macro.group(4), macro.group(5) != null ? macro.group(5) : "", lineNumber, macro.start(4), macro.end(4)));
-						} else if (macro.group(6) != null) {
-							macros.add(new Macro("link", macro.group(6), "", lineNumber, macro.start(6), macro.end(6)));
-						}
-					}
-				}
-				lineNumber++;
-			}
-			if (currentBlock != null) {
-				currentBlock.endLine = lineNumber - 1;
-				blocks.add(currentBlock);
+				lines.add(new DocumentLine(lineNumber++, lineText));
 			}
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+		deriveFromTree(SharedParser.parseUnresolved(text));
 	}
 
-	private static String blockDelimiterToken(String line) {
-		String t = line.strip();
-		if (t.matches("-{4,}")) return "-";
-		if (t.matches("\\.{4,}")) return ".";
-		if (t.matches("/{4,}")) return "/";
-		if (t.matches("={4,}")) return "=";
-		if (t.matches("\\*{4,}")) return "*";
-		if (t.matches("_{4,}")) return "_";
-		if (t.matches("\\|={3,}")) return "|";
-		return null;
+	/**
+	 * Headings, anchors, attributes and block ranges come from the shared parser tree -
+	 * the model never re-declares block syntax. Only top-level blocks are walked: content
+	 * inside examples/sidebars/quotes/includes was never scanned by the old line-based
+	 * model either. Macro discovery stays a per-line regex over the lines that are not
+	 * inside a delimited block (token spans replace it in increment 4).
+	 */
+	private void deriveFromTree(BlockTree tree) {
+		boolean[] opaque = new boolean[lines.size()];
+		String lastAnchorId = null;
+		int lastAnchorLine = -1;
+
+		for (Block block : tree.blocks()) {
+			switch (block) {
+			case Block.Anchor anchor -> {
+				anchors.add(new Anchor(anchor.id(), anchor.startLine()));
+				lastAnchorId = anchor.id();
+				lastAnchorLine = anchor.startLine();
+			}
+			case Block.Heading heading -> {
+				// The old model took the id from the anchor line directly above the heading;
+				// a parser pending id could be stale (attribute entries in between do not
+				// clear it), so adjacency decides, not heading.id().
+				String explicitId = (lastAnchorLine == heading.startLine() - 1) ? lastAnchorId : null;
+				headings.add(new Heading(heading.level(), heading.title(), explicitId, heading.startLine()));
+			}
+			case Block.AttributeEntry entry -> {
+				if (!entry.unset()) {
+					attributes.put(entry.name(), entry.value());
+				}
+			}
+			case Block.Listing b -> addBlock("-", b.startLine(), b.endLine(), opaque);
+			case Block.Literal b -> addBlock(".", b.startLine(), b.endLine(), opaque);
+			case Block.Example b -> addBlock("=", b.startLine(), b.endLine(), opaque);
+			case Block.Sidebar b -> addBlock("*", b.startLine(), b.endLine(), opaque);
+			case Block.Quote b -> addBlock("_", b.startLine(), b.endLine(), opaque);
+			case Block.Table b -> addBlock("|", b.startLine(), b.endLine(), opaque);
+			case Block.Comment b -> addBlock("/", b.startLine(), b.endLine(), opaque);
+			default -> {
+			}
+			}
+		}
+
+		for (int n = 0; n < lines.size(); n++) {
+			if (opaque[n])
+				continue;
+			String lineText = lines.get(n).text;
+			Matcher macro = MACRO_PATTERN.matcher(lineText);
+			while (macro.find()) {
+				if (macro.group(1) != null) {
+					macros.add(new Macro(macro.group(1), macro.group(2), macro.group(3), n, macro.start(2),
+							macro.end(2)));
+				} else if (macro.group(4) != null) {
+					macros.add(
+							new Macro("xref", macro.group(4), macro.group(5) != null ? macro.group(5) : "", n,
+									macro.start(4), macro.end(4)));
+				} else if (macro.group(6) != null) {
+					macros.add(new Macro("link", macro.group(6), "", n, macro.start(6), macro.end(6)));
+				}
+			}
+		}
+	}
+
+	/**
+	 * The parser counts splitLines()-based lines, which has one phantom trailing entry
+	 * for text ending in a newline that readLine() does not produce - ranges are clamped
+	 * to the real line count so an unclosed block at EOF agrees with the old
+	 * {@code endLine = lineNumber - 1} behaviour instead of writing out of bounds.
+	 */
+	private void addBlock(String delimiter, int startLine, int endLine, boolean[] opaque) {
+		int start = Math.min(startLine, lines.size() - 1);
+		int end = Math.min(endLine, lines.size() - 1);
+		if (start < 0 || start > end)
+			return;
+		for (int n = start; n <= end; n++) {
+			opaque[n] = true;
+		}
+		BlockRange range = new BlockRange(delimiter, start);
+		range.endLine = end;
+		blocks.add(range);
 	}
 
 	public String getText() { return text; }

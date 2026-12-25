@@ -120,6 +120,10 @@ public class AsciidocHtmlRenderer {
 	private void renderBlock(Block block, boolean topLevel, StringBuilder out) {
 		switch (block) {
 		case Block.ThematicBreak ignored -> out.append("<hr>\n");
+		case Block.Anchor ignored -> {
+		}
+		case Block.Comment ignored -> {
+		}
 		case Block.AttributeEntry entry -> {
 			if (entry.unset()) {
 				attributes.remove(entry.name());
